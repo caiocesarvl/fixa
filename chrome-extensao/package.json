@@ -1,0 +1,17 @@
+{
+  "name": "fixa",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Extensão do Chrome que corrige textos com a IA que você escolher",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "descricao": { "message": "Corrects and rewrites text with the AI you choose (Gemini, Claude, OpenAI, Mistral or a local model). Blocked on banks and sensitive sites." },
+  "comando": { "message": "Correct the selected text or the current field" }
+}

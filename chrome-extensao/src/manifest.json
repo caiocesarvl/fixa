@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Fixa",
+  "version": "1.2.0",
+  "description": "__MSG_descricao__",
+  "default_locale": "en",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting", "nativeMessaging"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "options_page": "opcoes.html",
+  "web_accessible_resources": [{ "resources": ["icones/icone32.png", "icones/correcao64.png"], "matches": ["https://*/*"] }],
+  "icons": { "16": "icones/icone16.png", "32": "icones/icone32.png", "48": "icones/icone48.png", "128": "icones/icone128.png" },
+  "action": {
+    "default_title": "Fixa",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icones/icone16.png", "32": "icones/icone32.png", "48": "icones/icone48.png" }
+  },
+  "commands": {
+    "corrigir-campo": {
+      "suggested_key": { "default": "Ctrl+Shift+Space" },
+      "description": "__MSG_comando__"
+    }
+  }
+}

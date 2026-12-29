@@ -1,0 +1,11 @@
+# Dados pessoais / personal data
+chave*.dat
+config.json
+atalhos.json
+uso.json
+revisor.log
+ponte/br.revisor.uso.json
+
+# Gerados / generated
+node_modules/
+dist/

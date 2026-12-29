@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixa: corretor de texto com a IA que você escolher</title>
+<meta name="description" content="Fixa corrige e reescreve seus textos no Chrome e em qualquer programa do Windows, com Gemini, Claude, OpenAI, Mistral ou uma IA local. Grátis e de código aberto.">
+<link rel="icon" href="icone128.png">
+<style>
+  :root{--azul:#2463d6;--azul2:#1b4fb3;--amarelo:#f2c230;--verde:#3f9b52;--vermelho:#d23b2f;--texto:#1b1f2a;--suave:#5d6678;--fundo:#f6f7fb;--cartao:#fff;--borda:#e3e6ee}
+  @media (prefers-color-scheme:dark){:root{--texto:#eceef3;--suave:#a5acbb;--fundo:#12151c;--cartao:#1b1f2a;--borda:#2b303d}}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo)}
+  a{color:var(--azul)} @media (prefers-color-scheme:dark){a{color:#7aa7ff}}
+  .faixa{height:6px;background:linear-gradient(90deg,var(--vermelho) 0 25%,var(--amarelo) 25% 50%,var(--azul) 50% 75%,var(--verde) 75%)}
+  header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;gap:10px;padding:18px 0}
+  nav img{width:36px;height:36px} nav b{font-size:20px} nav .esp{flex:1}
+  .idioma{border:1px solid var(--borda);background:var(--cartao);color:var(--texto);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+  .topo{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:40px 0 56px}
+  h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:0 0 16px}
+  h1 span{color:var(--azul)} @media (prefers-color-scheme:dark){h1 span{color:#7aa7ff}}
+  .lead{font-size:19px;color:var(--suave);margin:0 0 28px}
+  .botoes{display:flex;gap:12px;flex-wrap:wrap}
+  .botao{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none}
+  .botao.principal{background:var(--azul);color:#fff} .botao.principal:hover{background:var(--azul2)}
+  .botao.sec{border:1px solid var(--borda);background:var(--cartao);color:var(--texto)}
+  .nota{font-size:13px;color:var(--suave);margin-top:12px}
+  .demo{background:var(--cartao);border:1px solid var(--borda);border-radius:18px;padding:18px;box-shadow:0 10px 30px #0000000f}
+  .demo .campo{border:1px solid var(--borda);border-radius:10px;padding:12px;font-size:15px;min-height:72px}
+  .demo .balao{margin-top:12px;border-radius:12px;padding:12px;background:#1b1f2a;color:#fff;font-size:14px}
+  .demo .balao b{display:flex;align-items:center;gap:6px;margin-bottom:6px} .demo .balao img{width:18px}
+  .demo .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .demo .acoes span{border-radius:8px;padding:4px 12px;font-size:13px;border:1px solid #4a5060} .demo .acoes span.ok{background:var(--azul);border-color:var(--azul)}
+  del{color:var(--vermelho);text-decoration-thickness:2px} ins{color:var(--verde);text-decoration:none;font-weight:600}
+  h2{font-size:28px;margin:0 0 8px} .sub{color:var(--suave);margin:0 0 28px}
+  section{padding:48px 0;border-top:1px solid var(--borda)}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .item{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px}
+  .item .ic{font-size:26px} .item h3{margin:6px 0 4px;font-size:17px} .item p{margin:0;color:var(--suave);font-size:15px}
+  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .passos li{counter-increment:p;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px 16px 16px 60px;position:relative}
+  .passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:700}
+  code{background:var(--borda);padding:1px 6px;border-radius:6px;font-size:.92em}
+  .provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .provs span{border:1px solid var(--borda);background:var(--cartao);border-radius:999px;padding:4px 12px;font-size:14px}
+  .tabela{overflow-x:auto;border:1px solid var(--borda);border-radius:14px;background:var(--cartao)}
+  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--borda)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  thead th{font-size:14px;background:var(--fundo)} tbody th{font-weight:600;width:150px}
+  .nos{background:#2463d612} thead .nos{color:var(--azul)}
+  #comparar .nota{font-size:14px;margin-top:16px}
+  details{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:10px} summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0;color:var(--suave)}
+  footer{padding:32px 20px 48px;color:var(--suave);font-size:14px;text-align:center}
+  @media (max-width:760px){.topo{grid-template-columns:1fr}.grade{grid-template-columns:1fr}}
+  [data-en]{display:none} html[lang=en] [data-pt]{display:none} html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header>
+  <nav>
+    <img src="icone128.png" alt=""><b>Fixa</b><span class="esp"></span>
+    <a href="https://github.com/caiocesarvl/fixa" data-pt>Código no GitHub</a><a href="https://github.com/caiocesarvl/fixa" data-en>Code on GitHub</a>
+    <button class="idioma" id="idioma">English</button>
+  </nav>
+  <div class="topo">
+    <div>
+      <h1 data-pt>Seu texto <span>sem erro</span>, com a IA que você escolher.</h1>
+      <h1 data-en>Your text <span>error-free</span>, with the AI you choose.</h1>
+      <p class="lead" data-pt>Fixa corrige e reescreve no Chrome e em qualquer programa do Windows. Use o Gemini grátis, Claude, OpenAI, Mistral ou uma IA no seu próprio computador.</p>
+      <p class="lead" data-en>Fixa corrects and rewrites in Chrome and in any Windows program. Use free Gemini, Claude, OpenAI, Mistral or an AI running on your own computer.</p>
+      <div class="botoes">
+        <a class="botao principal" href="https://github.com/caiocesarvl/fixa/releases/latest" data-pt>Baixar grátis</a>
+        <a class="botao principal" href="https://github.com/caiocesarvl/fixa/releases/latest" data-en>Download for free</a>
+        <a class="botao sec" href="#comparar" data-pt>Comparar</a><a class="botao sec" href="#comparar" data-en>Compare</a>
+      </div>
+      <p class="nota" data-pt>Windows 10/11 e Google Chrome. Código aberto (MIT). Sem conta, sem servidor nosso.</p>
+      <p class="nota" data-en>Windows 10/11 and Google Chrome. Open source (MIT). No account, no server of ours.</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="campo" data-pt>Oi, <del>agente</del> <ins>a gente</ins> se <del>ve</del> <ins>vê</ins> amanhã<ins>,</ins> <del>as</del> <ins>às</ins> 10h<ins>?</ins></div>
+      <div class="campo" data-en>Hi, <del>their</del> <ins>there</ins>! See you tomorrow at 10<del>am</del> <ins>a.m.</ins><ins>?</ins></div>
+      <div class="balao">
+        <b><img src="icone128.png" alt=""><span data-pt>Sugestão da Fixa</span><span data-en>Fixa suggestion</span></b>
+        <span data-pt>Oi, a gente se vê amanhã, às 10h?</span><span data-en>Hi, there! See you tomorrow at 10 a.m.?</span>
+        <div class="acoes"><span data-pt>Ignorar</span><span data-en>Ignore</span><span class="ok" data-pt>Aplicar</span><span class="ok" data-en>Apply</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2 data-pt>Tudo o que um corretor precisa, e nada que você não pediu</h2>
+    <h2 data-en>Everything a corrector needs, nothing you didn't ask for</h2>
+    <p class="sub" data-pt>Funciona onde você já escreve: WhatsApp Web, Gmail, LinkedIn, Notion, Word, Teams.</p>
+    <p class="sub" data-en>Works where you already write: WhatsApp Web, Gmail, LinkedIn, Notion, Word, Teams.</p>
+    <div class="grade">
+      <div class="item"><div class="ic">⌨️</div><h3 data-pt>Um atalho, qualquer programa</h3><h3 data-en>One shortcut, any program</h3><p data-pt>Selecione o texto e aperte Ctrl + Alt + K. Ou Ctrl + Alt + J para formal, mais curto, mais simples ou traduzir.</p><p data-en>Select text and press Ctrl + Alt + K. Or Ctrl + Alt + J for formal, shorter, simpler or translate.</p></div>
+      <div class="item"><div class="ic">✨</div><h3 data-pt>Correção automática</h3><h3 data-en>Automatic correction</h3><p data-pt>Nos sites que você escolher, pare de digitar e a sugestão aparece. Aplicar ou ignorar, num clique.</p><p data-en>On the sites you pick, stop typing and a suggestion appears. Apply or ignore in one click.</p></div>
+      <div class="item"><div class="ic">🤖</div><h3 data-pt>A IA é sua escolha</h3><h3 data-en>You choose the AI</h3><p data-pt>Gemini (faixa grátis), Claude, OpenAI, Mistral, ou Ollama e LM Studio no seu computador, sem nada sair da máquina.</p><p data-en>Gemini (free tier), Claude, OpenAI, Mistral, or Ollama and LM Studio on your computer, with nothing leaving it.</p></div>
+      <div class="item"><div class="ic">✍️</div><h3 data-pt>Do seu jeito</h3><h3 data-en>Your way</h3><p data-pt>Diga como você escreve, proteja nomes e siglas que a IA nunca deve mudar e escolha o tom de cada site.</p><p data-en>Describe how you write, protect names and acronyms the AI must never change, and set a tone per site.</p></div>
+      <div class="item"><div class="ic">🔒</div><h3 data-pt>Bloqueia o que é sensível</h3><h3 data-en>Blocks what's sensitive</h3><p data-pt>Não roda em bancos, governo, saúde e gerenciadores de senha. Textos com CPF, SSN, cartão ou IBAN nunca são enviados.</p><p data-en>Doesn't run on banks, government, health or password managers. Text with a card number, IBAN, SSN or CPF is never sent.</p></div>
+      <div class="item"><div class="ic">🌍</div><h3 data-pt>Em vários idiomas</h3><h3 data-en>Many languages</h3><p data-pt>Corrige no idioma do texto. Interface em português e inglês, e tradução entre 18 idiomas.</p><p data-en>Corrects in the text's own language. Interface in Portuguese and English, translation across 18 languages.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-pt>Seus textos não passam por nós</h2>
+    <h2 data-en>Your texts never go through us</h2>
+    <p class="sub" data-pt>Não existe servidor da Fixa. O texto vai direto do seu computador para a IA que você escolheu, com a sua chave, guardada só no seu computador (criptografada pelo Windows). Com uma IA local, nada sai da máquina.</p>
+    <p class="sub" data-en>There is no Fixa server. Text goes straight from your computer to the AI you chose, with your own key, stored only on your computer (encrypted by Windows). With a local AI, nothing leaves the machine.</p>
+    <div class="provs"><span>Gemini</span><span>Claude</span><span>OpenAI</span><span>Mistral</span><span>Ollama</span><span>LM Studio</span><span data-pt>Outro compatível com OpenAI</span><span data-en>Any OpenAI-compatible</span></div>
+  </section>
+
+  <section id="comparar">
+    <h2 data-pt>Comparação sincera</h2><h2 data-en>An honest comparison</h2>
+    <p class="sub" data-pt>A Fixa não é melhor em tudo. Ela ganha em preço, privacidade e liberdade de escolher a IA; perde em acabamento, instalação e explicação dos erros.</p>
+    <p class="sub" data-en>Fixa isn't better at everything. It wins on price, privacy and choice of AI; it loses on polish, installation and explaining mistakes.</p>
+    <div class="tabela" data-pt>
+      <table>
+        <thead><tr><th></th><th class="nos">Fixa</th><th>Grammarly</th><th>QuillBot</th><th>LanguageTool</th><th>"Ajude-me a escrever" do Chrome</th></tr></thead>
+        <tbody>
+          <tr><th>Preço</th><td class="nos">✅ Grátis. Paga só a IA, se escolher uma paga</td><td>⚠️ Grátis limitado. Pro: US$ 12/mês no anual ou US$ 30 no mensal</td><td>⚠️ Grátis limitado (paráfrase de até 125 palavras). Premium: US$ 99,95/ano ou US$ 19,95/mês</td><td>⚠️ Extensão do navegador só no Premium (desde 2026). Preço varia por região</td><td>✅ Grátis</td></tr>
+          <tr><th>Português</th><td class="nos">✅ Bom (depende da IA escolhida)</td><td>❌ Correção só em inglês</td><td>✅ Sim</td><td>✅ Excelente</td><td>✅ Sim</td></tr>
+          <tr><th>Para onde vai o texto</th><td class="nos">✅ Direto para a IA que você escolheu, sem servidor no meio. Com IA local, não sai do PC</td><td>⚠️ Servidores da Grammarly</td><td>⚠️ Servidores da QuillBot</td><td>⚠️ Servidores da LanguageTool (ou um servidor próprio, para quem sabe instalar)</td><td>⚠️ Servidores do Google</td></tr>
+          <tr><th>Escolher a IA ou rodar no computador</th><td class="nos">✅ Gemini, Claude, OpenAI, Mistral, Ollama, LM Studio</td><td>❌</td><td>❌</td><td>❌</td><td>❌ Só Gemini</td></tr>
+          <tr><th>Fora do navegador</th><td class="nos">✅ Qualquer programa do Windows, por atalho</td><td>✅ App para Windows e Mac</td><td>⚠️ App e Word</td><td>✅ App para Windows e Mac</td><td>❌</td></tr>
+          <tr><th>Sublinha erros enquanto você digita</th><td class="nos">❌ Sugere após uma pausa, só nos sites escolhidos</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><th>Explica cada erro</th><td class="nos">❌ Devolve o texto corrigido, sem explicar</td><td>✅</td><td>⚠️ Parcial</td><td>✅</td><td>❌</td></tr>
+          <tr><th>Segue o seu jeito e protege nomes</th><td class="nos">✅ Estilo, palavras protegidas e tom por site</td><td>⚠️ Guia de estilo nos planos pagos</td><td>⚠️ Dicionário próprio</td><td>⚠️ Dicionário próprio</td><td>❌</td></tr>
+          <tr><th>Instalação e atualização</th><td class="nos">❌ Manual (modo desenvolvedor e PowerShell). Atualiza à mão no Chrome</td><td>✅ Um clique, atualiza sozinho</td><td>✅ Um clique</td><td>✅ Um clique</td><td>✅ Já vem no Chrome</td></tr>
+          <tr><th>Mac e celular</th><td class="nos">❌ Só Windows + Chrome</td><td>✅</td><td>✅</td><td>✅</td><td>⚠️ Só no Chrome</td></tr>
+          <tr><th>Suporte</th><td class="nos">❌ Projeto pessoal, sem suporte</td><td>✅ Empresa</td><td>✅ Empresa</td><td>✅ Empresa</td><td>✅ Google</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tabela" data-en>
+      <table>
+        <thead><tr><th></th><th class="nos">Fixa</th><th>Grammarly</th><th>QuillBot</th><th>LanguageTool</th><th>Chrome "Help me write"</th></tr></thead>
+        <tbody>
+          <tr><th>Price</th><td class="nos">✅ Free. You only pay for the AI, if you pick a paid one</td><td>⚠️ Limited free plan. Pro: US$12/mo billed yearly or US$30 monthly</td><td>⚠️ Limited free plan (paraphrase up to 125 words). Premium: US$99.95/yr or US$19.95/mo</td><td>⚠️ Browser extension is Premium-only (since 2026). Price varies by region</td><td>✅ Free</td></tr>
+          <tr><th>Portuguese</th><td class="nos">✅ Good (depends on the AI)</td><td>❌ Checks English only</td><td>✅ Yes</td><td>✅ Excellent</td><td>✅ Yes</td></tr>
+          <tr><th>Where your text goes</th><td class="nos">✅ Straight to the AI you chose, no server in between. With a local AI, it never leaves your PC</td><td>⚠️ Grammarly's servers</td><td>⚠️ QuillBot's servers</td><td>⚠️ LanguageTool's servers (or a self-hosted one, if you can set it up)</td><td>⚠️ Google's servers</td></tr>
+          <tr><th>Choose the AI or run it locally</th><td class="nos">✅ Gemini, Claude, OpenAI, Mistral, Ollama, LM Studio</td><td>❌</td><td>❌</td><td>❌</td><td>❌ Gemini only</td></tr>
+          <tr><th>Outside the browser</th><td class="nos">✅ Any Windows program, by shortcut</td><td>✅ Windows and Mac app</td><td>⚠️ App and Word</td><td>✅ Windows and Mac app</td><td>❌</td></tr>
+          <tr><th>Underlines mistakes as you type</th><td class="nos">❌ Suggests after a pause, only on chosen sites</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><th>Explains each mistake</th><td class="nos">❌ Returns the corrected text, no explanation</td><td>✅</td><td>⚠️ Partly</td><td>✅</td><td>❌</td></tr>
+          <tr><th>Follows your style, protects names</th><td class="nos">✅ Style, protected words and tone per site</td><td>⚠️ Style guide on paid plans</td><td>⚠️ Custom dictionary</td><td>⚠️ Custom dictionary</td><td>❌</td></tr>
+          <tr><th>Install and updates</th><td class="nos">❌ Manual (developer mode and PowerShell). Manual updates in Chrome</td><td>✅ One click, auto-updates</td><td>✅ One click</td><td>✅ One click</td><td>✅ Built into Chrome</td></tr>
+          <tr><th>Mac and mobile</th><td class="nos">❌ Windows + Chrome only</td><td>✅</td><td>✅</td><td>✅</td><td>⚠️ Chrome only</td></tr>
+          <tr><th>Support</th><td class="nos">❌ Personal project, no support</td><td>✅ Company</td><td>✅ Company</td><td>✅ Company</td><td>✅ Google</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota" data-pt><b>Resumo:</b> se você quer o corretor mais completo e polido e não se importa em pagar, Grammarly (inglês) ou LanguageTool (português) são melhores. A Fixa é para quem quer grátis, privado, com a IA que escolher e em qualquer programa do Windows. Preços conferidos em dezembro de 2026; podem mudar.</p>
+    <p class="nota" data-en><b>Bottom line:</b> if you want the most complete, polished checker and don't mind paying, Grammarly (English) or LanguageTool (Portuguese and others) are better. Fixa is for people who want free, private, their own choice of AI and any Windows program. Prices checked in December 2026; they may change.</p>
+  </section>
+
+  <section id="instalar">
+    <h2 data-pt>Como instalar</h2><h2 data-en>How to install</h2>
+    <p class="sub" data-pt>Uns 5 minutos. Ainda não está na Chrome Web Store, então a extensão é carregada pela pasta.</p>
+    <p class="sub" data-en>About 5 minutes. It's not on the Chrome Web Store yet, so the extension is loaded from a folder.</p>
+    <ol class="passos">
+      <li data-pt>Baixe o <b>Fixa.zip</b> na <a href="https://github.com/caiocesarvl/fixa/releases/latest">página de versões</a> e extraia numa pasta fixa, por exemplo <code>Documentos\Fixa</code>.</li>
+      <li data-en>Download <b>Fixa.zip</b> from the <a href="https://github.com/caiocesarvl/fixa/releases/latest">releases page</a> and extract it to a permanent folder, e.g. <code>Documents\Fixa</code>.</li>
+      <li data-pt>Clique com o botão direito em <code>instalar.ps1</code> › <b>Executar com o PowerShell</b>. A arara aparece perto do relógio e abre a janela para escolher a IA e colar a chave.</li>
+      <li data-en>Right-click <code>instalar.ps1</code> › <b>Run with PowerShell</b>. The macaw shows up near the clock and a window opens to choose the AI and paste the key.</li>
+      <li data-pt>No Chrome, abra <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b>, clique em <b>Carregar sem compactação</b> e escolha a pasta <code>chrome-extensao\dist</code>.</li>
+      <li data-en>In Chrome, open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the <code>chrome-extensao\dist</code> folder.</li>
+      <li data-pt>Pronto: selecione um texto e aperte <b>Ctrl + Alt + K</b>.</li>
+      <li data-en>Done: select some text and press <b>Ctrl + Alt + K</b>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-pt>Perguntas</h2><h2 data-en>Questions</h2>
+    <details><summary data-pt>É grátis mesmo?</summary><summary data-en>Is it really free?</summary><p data-pt>A Fixa é grátis e de código aberto. Você só paga a IA se escolher uma paga. O Gemini tem faixa grátis, e Ollama ou LM Studio rodam no seu computador sem custo.</p><p data-en>Fixa is free and open source. You only pay for the AI if you pick a paid one. Gemini has a free tier, and Ollama or LM Studio run on your computer at no cost.</p></details>
+    <details><summary data-pt>Na faixa grátis do Gemini, o Google vê meus textos?</summary><summary data-en>On Gemini's free tier, does Google see my texts?</summary><p data-pt>Na faixa grátis, o Google pode usar os textos para melhorar os modelos. Para textos sigilosos, use uma chave paga ou uma IA local.</p><p data-en>On the free tier, Google may use the texts to improve its models. For confidential text, use a paid key or a local AI.</p></details>
+    <details><summary data-pt>E se a cota grátis acabar?</summary><summary data-en>What if the free quota runs out?</summary><p data-pt>A Fixa tenta outros modelos do Gemini sozinha e, se você tiver Ollama ou LM Studio abertos, usa um deles como reserva. Um limite diário protege a sua cota.</p><p data-en>Fixa tries other Gemini models by itself and, if Ollama or LM Studio is running, uses it as a backup. A daily limit protects your quota.</p></details>
+    <details><summary data-pt>Funciona no Mac ou no Edge?</summary><summary data-en>Does it work on Mac or Edge?</summary><p data-pt>A parte de atalhos em qualquer programa é só para Windows. A extensão é feita para o Chrome.</p><p data-en>The any-program shortcut part is Windows-only. The extension is built for Chrome.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="faixa" style="max-width:120px;margin:0 auto 16px;border-radius:3px"></div>
+  <span data-pt>Fixa · código aberto, licença MIT · <a href="https://github.com/caiocesarvl/fixa">GitHub</a></span>
+  <span data-en>Fixa · open source, MIT license · <a href="https://github.com/caiocesarvl/fixa">GitHub</a></span>
+</footer>
+
+<script>
+  const html = document.documentElement, botao = document.getElementById("idioma");
+  const aplicar = (l) => { html.lang = l === "en" ? "en" : "pt-BR"; botao.textContent = l === "en" ? "Português" : "English";
+    document.title = l === "en" ? "Fixa: text corrector with the AI you choose" : "Fixa: corretor de texto com a IA que você escolher"; };
+  let atual = new URLSearchParams(location.search).get("lang") || localStorage.getItem("idioma") || (navigator.language.startsWith("pt") ? "pt" : "en");
+  aplicar(atual);
+  botao.onclick = () => { atual = atual === "en" ? "pt" : "en"; localStorage.setItem("idioma", atual); aplicar(atual); };
+</script>
+</body>
+</html>

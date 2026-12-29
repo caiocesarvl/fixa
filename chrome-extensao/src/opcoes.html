@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixa - opções</title>
+<link rel="icon" href="icones/icone32.png">
+<style>
+  :root{
+    --fundo:#f4f6fb; --cartao:#fff; --borda:#e3e7f0; --texto:#1b1f2a; --suave:#5d6678; --acento:#2463d6; --acento2:#e8effe; --verde:#2fa84f; --amarelo:#ffc400;
+    --ok:#1e8e3e; --okfundo:#e6f4ea; --erro:#c5221f; --errofundo:#fce8e6; --aviso:#b06000; --avisofundo:#fef7e0; --sombra:0 1px 2px #1b1f2a0d,0 4px 16px #1b1f2a0a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --fundo:#14161c; --cartao:#1d2029; --borda:#2c303c; --texto:#e7e9ef; --suave:#9aa3b5; --acento:#3d7cf0; --acento2:#25324d;
+      --ok:#81c995; --okfundo:#1e3326; --erro:#f28b82; --errofundo:#3b2220; --aviso:#fdd663; --avisofundo:#3a3220; --sombra:none; }
+  }
+  *{box-sizing:border-box}
+  body{font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;margin:0;background:var(--fundo);color:var(--texto)}
+  .pagina{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  header img{width:48px;height:48px}
+  header h1{font-size:22px;margin:0;font-weight:650}
+  header p{margin:0;color:var(--suave);font-size:14px}
+  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sombra)}
+  .cartao h2{font-size:16px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+  .cartao > p.desc{margin:0 0 14px;color:var(--suave);font-size:13.5px}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.grade{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+  textarea{resize:vertical;line-height:1.45}
+  input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--fundo);padding:9px 11px;border:1px solid var(--borda);border-radius:10px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento2)}
+  small{color:var(--suave);font-size:12.5px;display:block;margin-top:5px}
+  button{font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid transparent;background:var(--acento);color:#fff;cursor:pointer;white-space:nowrap}
+  button:hover{filter:brightness(1.07)}
+  button:disabled{opacity:.45;cursor:default;filter:none}
+  button.link{background:none;border:0;padding:0;color:var(--acento);font-weight:600}
+  .linha{display:flex;gap:8px;align-items:center}
+  .linha input{flex:1}
+  .pilula{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+  .pilula.ok{background:var(--okfundo);color:var(--ok)} .pilula.erro{background:var(--errofundo);color:var(--erro)} .pilula.aviso{background:var(--avisofundo);color:var(--aviso)}
+  .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media (max-width:640px){.resumo{grid-template-columns:1fr}}
+  .resumo .cartao{margin:0;padding:14px 16px}
+  .resumo .num{font-size:24px;font-weight:700}
+  .resumo .rot{color:var(--suave);font-size:13px}
+  .barra{height:8px;background:var(--borda);border-radius:4px;overflow:hidden;margin-top:8px}
+  .barra div{height:100%;width:0;background:var(--acento);transition:width .3s}
+  .atalhos{display:grid;gap:10px}
+  .atalho{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo)}
+  .atalho .info{flex:1} .atalho .info b{display:block;font-size:14px} .atalho .info span{color:var(--suave);font-size:13px}
+  kbd{font:600 13px "Segoe UI",system-ui;background:var(--cartao);border:1px solid var(--borda);border-bottom-width:3px;border-radius:7px;padding:3px 8px;white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:var(--acento2);color:var(--texto);border-radius:99px;padding:4px 6px 4px 12px;font-size:13.5px}
+  .chip.bloq{background:var(--errofundo)}
+  .chip.pausa{background:var(--avisofundo)}
+  .chip button{background:none;color:var(--suave);border:0;padding:0 6px;font-size:16px;line-height:1;font-weight:400}
+  .chip button:hover{color:var(--erro)}
+  .vazio{color:var(--suave);font-size:13px}
+  details summary{cursor:pointer;color:var(--acento);font-weight:600;font-size:14px;margin-top:6px}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--texto);color:var(--cartao);padding:10px 18px;border-radius:12px;font-weight:600;transition:.25s;pointer-events:none;max-width:90vw}
+  #toast.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.erro{background:var(--erro);color:#fff}
+  #resultadoTeste{margin-top:10px;font-size:14px} #resultadoTeste:empty{display:none}
+  .inteiro{grid-column:1/-1}
+  .campo{position:relative;flex:1}
+  .campo input{padding-right:70px}
+  button.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--suave);padding:4px 8px;font-weight:600;font-size:13px}
+  button.olho:hover{color:var(--acento);filter:none}
+  p.ajuda{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--acento2);font-size:13.5px;white-space:pre-line}
+  .grupo{margin-top:16px}
+  .sugestoes{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+  .grupoSug{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--borda)}
+  .grupoSug:first-child{border-top:0;padding-top:2px}
+  .nomeGrupo{width:140px;flex:none;font-size:13.5px;color:var(--suave);font-weight:600}
+  @media (max-width:640px){.grupoSug{flex-direction:column;gap:6px}}
+  .sugestoes button{background:none;border:1px dashed var(--borda);color:var(--texto);font-weight:500;font-size:13.5px;padding:4px 12px;border-radius:99px}
+  .sugestoes button:hover{border-color:var(--acento);color:var(--acento);filter:none}
+  input.curto{width:140px}
+  details.mouse{margin-top:12px} details.mouse ul{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--suave)} details.mouse li{margin:4px 0}
+  details.mouse b{color:var(--texto)}
+  details.mouse p.intro{margin:8px 0 0;font-size:14px;color:var(--suave)}
+  .progs{display:grid;gap:6px;margin-top:10px}
+  .prog{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo);font-size:14px;min-height:34px}
+  .prog b{width:120px} .prog .onde{flex:1;color:var(--suave)} .prog button{padding:5px 14px} .prog small{color:var(--suave)}
+  .prog.fora{opacity:.55}
+  [hidden]{display:none!important}
+  .semana{display:grid;grid-template-columns:170px 1fr 36px;gap:8px 12px;align-items:center;font-size:14px}
+  .semana .trilho{height:8px;border-radius:4px;background:var(--borda);overflow:hidden}
+  .semana .trilho div{height:100%;background:var(--acento);border-radius:4px}
+  .semana b{text-align:right}
+  .resumoSemana{margin:0 0 12px;font-size:14px;color:var(--suave)} .resumoSemana b{color:var(--texto)}
+  p.ajuda a{color:var(--acento);font-weight:600}
+  .num small{display:inline;font-size:15px;font-weight:600;color:var(--suave);margin:0}
+  .pilhas{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--borda);margin-top:8px}
+  .pilhas div{height:100%;transition:width .3s}
+  .legenda{display:flex;gap:14px;margin-top:8px;font-size:13.5px;font-weight:600}
+  .legenda span{display:inline-flex;align-items:center;gap:5px;cursor:default}
+  .legenda i{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .c-auto{background:var(--acento)} .c-manual{background:var(--amarelo)} .c-win{background:var(--verde)}
+  .legenda svg{width:13px;height:13px;fill:currentColor}
+  .legenda .fora{opacity:.45}
+  nav.abas{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--fundo);padding:8px 0 12px;margin:-6px 0 6px;overflow-x:auto}
+  nav.abas button{background:none;color:var(--suave);border:1px solid transparent;padding:7px 14px;border-radius:99px;font-weight:600}
+  nav.abas button:hover{color:var(--texto);background:var(--cartao);filter:none}
+  nav.abas button[aria-selected="true"]{background:var(--acento);color:#fff}
+  .sinc{min-height:1em}
+  .tons{display:grid;gap:8px;margin-top:12px}
+  .tom{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo)}
+  .tom b{flex:1;font-weight:600;font-size:14px}
+  .tom select{width:auto;padding:5px 8px}
+  .grade.idiomas{grid-template-columns:repeat(3,1fr)}
+  .grade.idiomas label{display:flex;flex-direction:column;gap:6px;margin:0}
+  @media (max-width:640px){.grade.idiomas{grid-template-columns:1fr}}
+  #novoTom{flex:none;width:150px}
+  .tom button{background:none;color:var(--suave);padding:2px 8px;font-size:18px;font-weight:400}
+  .tom button:hover{color:var(--erro);filter:none}
+  label.chave-liga{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;cursor:pointer}
+  label.chave-liga input{width:auto;accent-color:var(--acento)}
+  .hist{border:1px solid var(--borda);border-radius:12px;padding:10px 14px;margin-top:10px;background:var(--fundo)}
+  .hist .cab{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--suave);margin-bottom:6px}
+  .hist .cab b{color:var(--texto)} .hist .cab span.espaco{flex:1}
+  .hist .cab button{background:none;color:var(--acento);padding:2px 6px;font-size:13px}
+  .hist .cab button:hover{filter:none;text-decoration:underline}
+  .hist p{margin:4px 0;font-size:14px;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .hist p.antes{color:var(--suave);text-decoration:line-through;text-decoration-color:#9aa3b580}
+  .achado{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .achado button{padding:4px 10px;font-size:13px}
+  p.ajuda.local{background:var(--okfundo)}
+  ul.dicas{margin:0;padding-left:18px;color:var(--suave);font-size:14px} ul.dicas li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <img src="icones/icone128.png" alt="">
+    <div><h1>Fixa</h1><p>Corrige e reescreve seus textos com a IA que você escolher. Tudo salva sozinho.</p></div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="geral">⚙️ Geral</button>
+    <button role="tab" data-aba="sites">🌐 Sites</button>
+    <button role="tab" data-aba="palavras">🛡️ Palavras</button>
+    <button role="tab" data-aba="atalhos">⌨️ Atalhos</button>
+    <button role="tab" data-aba="historico">🕘 Histórico</button>
+  </nav>
+
+  <!-- ================= GERAL ================= -->
+  <section data-aba="geral">
+  <div class="resumo">
+    <div class="cartao"><div class="rot" id="rotProvedor">IA escolhida</div><div class="num" style="font-size:16px;margin-top:6px"><span id="pilulaChave" class="pilula aviso">…</span></div></div>
+    <div class="cartao" title="Zera à meia-noite"><div class="rot">Correções hoje</div><div class="num" id="numTotal">0</div>
+      <div class="pilhas"><div class="c-auto" id="pAuto"></div><div class="c-manual" id="pManual"></div><div class="c-win" id="pWin"></div></div>
+      <div class="legenda">
+        <span title="Automáticas no Chrome"><i class="c-auto"></i>✨ <b id="lAuto">0</b></span>
+        <span title="Manuais no Chrome (atalho ou botão direito)"><i class="c-manual"></i>🖱️ <b id="lManual">0</b></span>
+        <span id="spanWin" title="No Windows"><i class="c-win"></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="0" width="7.4" height="7.4"/><rect x="8.6" y="0" width="7.4" height="7.4"/><rect x="0" y="8.6" width="7.4" height="7.4"/><rect x="8.6" y="8.6" width="7.4" height="7.4"/></svg> <b id="lWin">0</b></span>
+      </div></div>
+    <div class="cartao" title="Correções automáticas no Chrome hoje"><div class="rot">Automáticas</div><div class="num"><span id="numAuto">0</span> <small id="deLimite"></small></div><div class="barra"><div id="barra"></div></div><small id="restante"></small></div>
+  </div>
+
+  <div class="cartao">
+    <h2>🤖 IA que corrige</h2>
+    <p class="desc">Escolha quem revisa seus textos. Eles vão direto deste Chrome para o provedor escolhido, sem passar por nenhum outro servidor.</p>
+    <div class="grade">
+      <div>
+        <label for="provedor">Provedor</label>
+        <select id="provedor"></select>
+        <small><button class="link" id="detectar">🔍 Procurar IA no seu computador</button></small>
+      </div>
+      <div>
+        <label for="modelo">Modelo</label>
+        <div class="linha"><input id="modelo" list="listaModelos" autocomplete="off" spellcheck="false"><button id="buscarModelos" title="Pergunta ao provedor quais modelos existem">Buscar modelos</button></div>
+        <datalist id="listaModelos"></datalist>
+      </div>
+      <div id="blocoEndereco" class="inteiro">
+        <label for="endereco">Endereço do servidor</label>
+        <div class="linha" id="linhaEndereco"><input id="endereco" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1"></div>
+        <small id="ajudaEndereco">Só mude se o programa estiver em outra porta ou computador.</small>
+      </div>
+      <div id="blocoChave" class="inteiro">
+        <label for="chave">Chave da API <span id="chaveOpcional" class="vazio" hidden>(opcional)</span></label>
+        <div class="linha" id="linhaChave">
+          <div class="campo"><input id="chave" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui"><button id="verChave" class="olho" title="Mostrar ou esconder a chave">👁 Ver</button></div>
+          <button id="testar">Testar conexão</button>
+        </div>
+        <small>Fica só neste Chrome, neste computador. Cada provedor guarda a sua.</small>
+      </div>
+      <div class="inteiro">
+        <label for="limite">Limite de correções automáticas por dia</label>
+        <input id="limite" class="curto" type="number" min="0" max="2000">
+        <small id="ajudaLimite">Protege a cota grátis (Gemini) ou o seu gasto (provedores pagos).</small>
+      </div>
+      <div class="inteiro" id="blocoReserva">
+        <label class="chave-liga"><input type="checkbox" id="reservaLocal"> 🛟 Reserva no computador</label>
+        <small>Se a IA falhar (cota, internet ou servidor fora do ar), usa o Ollama ou o LM Studio, se estiverem abertos. Vale no Chrome e no Windows.</small>
+      </div>
+    </div>
+    <div id="resultadoTeste"></div>
+    <p id="ajudaProvedor" class="ajuda"></p>
+  </div>
+
+  <div class="cartao">
+    <h2>✍️ Seu jeito de escrever</h2>
+    <p class="desc">A Fixa segue estas preferências em todas as correções. Escreva do seu jeito, em poucas linhas.</p>
+    <textarea id="estilo" rows="3" maxlength="600" placeholder="Ex.: uso &quot;você&quot;, nunca &quot;tu&quot;. Evito gerúndio. Prefiro frases curtas. Mantenha gírias e emojis."></textarea>
+    <small class="sinc" id="sincEstilo"></small>
+  </div>
+
+  <div class="cartao">
+    <h2>🌍 Idiomas</h2>
+    <p class="desc">Traduzir: o que estiver no seu idioma vai para o outro; o resto vem para o seu idioma. A correção sempre mantém o idioma do texto.</p>
+    <div class="grade idiomas">
+      <label>Idioma da Fixa<select id="idiomaInterface"><option value="auto">Automático (do Chrome)</option><option value="pt">Português</option><option value="en">English</option></select></label>
+      <label>Meu idioma<select id="meuIdioma"></select></label>
+      <label>Traduzir para<select id="traduzirPara"></select></label>
+    </div>
+    <small class="sinc" id="sincIdiomas"></small>
+  </div>
+
+  <div class="cartao">
+    <h2>💡 Dicas</h2>
+    <ul class="dicas">
+      <li>Na sugestão automática, clique em <b>Aplicar</b> para trocar o texto ou em <b>Ignorar</b>.</li>
+      <li>No menu do Windows (Ctrl + Alt + J), aperte <b>1</b> a <b>5</b> para escolher sem usar o mouse.</li>
+      <li>Na faixa grátis, o Google pode usar os textos para melhorar os modelos. Não revise nada sigiloso.</li>
+    </ul>
+  </div>
+  </section>
+
+  <!-- ================= SITES ================= -->
+  <section data-aba="sites" hidden>
+  <div class="cartao">
+    <h2>✨ Correção automática</h2>
+    <p class="desc">Nestes sites, pare de digitar por 2 segundos e aparece a sugestão. Para pausar num site, clique no ícone da Fixa na barra do Chrome.</p>
+    <div class="linha"><input id="novoAuto" placeholder="Adicionar site, ex.: outlook.live.com"><button id="addAuto">Adicionar</button></div>
+    <div class="chips" id="chipsAuto"></div>
+    <details class="grupo" id="blocoSugestoes"><summary>Sugestões: ver a lista</summary>
+      <div id="sugestoesAuto" style="margin-top:10px"></div>
+    </details>
+    <div class="grupo" id="blocoPausados" hidden>
+      <label>Pausados agora</label>
+      <div class="chips" id="chipsPausados"></div>
+    </div>
+  </div>
+
+  <div class="cartao">
+    <h2>🎭 Tom por site</h2>
+    <p class="desc">Nestes sites, a Fixa ajusta o tom sozinha. Nos outros, mantém o tom do seu texto. Não vale para "Formal" e "Traduzir", que já dizem o tom.</p>
+    <div class="linha">
+      <input id="novoTomSite" placeholder="Site, ex.: mail.google.com">
+      <select id="novoTom" class="curto"><option value="formal">👔 Formal</option><option value="informal">😊 Informal</option></select>
+      <button id="addTom">Adicionar</button>
+    </div>
+    <div class="tons" id="listaTons"></div>
+  </div>
+
+  <div class="cartao">
+    <h2>🔒 Sites bloqueados <span class="pilula erro" id="contaBloq">0</span></h2>
+    <p class="desc">Aqui nada é enviado à IA, nem pelo atalho. Vale também para subdomínios: <b>gov.br</b> cobre <b>receita.fazenda.gov.br</b>. Textos com CPF, SSN, número de cartão ou IBAN também nunca são enviados.</p>
+    <div class="linha"><input id="novoBloq" placeholder="Bloquear site, ex.: meubanco.com.br"><button id="addBloq">Bloquear</button></div>
+    <details><summary>Ver a lista</summary><div class="chips" id="chipsBloq"></div>
+      <button class="link" id="restaurarBloq">Restaurar a lista padrão</button></details>
+  </div>
+  </section>
+
+  <!-- ================= PALAVRAS ================= -->
+  <section data-aba="palavras" hidden>
+  <div class="cartao">
+    <h2>🛡️ Palavras protegidas <span class="pilula ok" id="contaProt">0</span></h2>
+    <p class="desc">Nomes de clientes, siglas e termos do trabalho que a IA nunca deve mudar, corrigir nem traduzir.</p>
+    <div class="linha"><input id="novaProt" placeholder="Ex.: HubSpot, MQL, Fulano Ltda. (separe por vírgula)"><button id="addProt">Adicionar</button></div>
+    <div class="chips" id="chipsProt"></div>
+    <small class="sinc" id="sincProt"></small>
+  </div>
+  </section>
+
+  <!-- ================= ATALHOS ================= -->
+  <section data-aba="atalhos" hidden>
+  <div class="cartao">
+    <h2>⌨️ Atalhos de teclado</h2>
+    <p class="desc">Selecione um texto (ou clique num campo) e use o atalho.</p>
+    <div class="atalhos">
+      <div class="atalho">
+        <div class="info"><b>No Chrome: corrigir</b><span>Funciona em qualquer site, menos nos bloqueados.</span></div>
+        <kbd id="kbdChrome">…</kbd>
+        <button id="mudarChrome">Mudar</button>
+      </div>
+      <div class="atalho">
+        <div class="info"><b>No Chrome: botão direito</b><span>Selecione o texto › botão direito › Fixa › Corrigir, Formal, Mais curto, Mais simples ou Traduzir.</span></div>
+      </div>
+      <div class="atalho">
+        <div class="info"><b>No Windows: corrigir</b><span id="infoWindows">Em qualquer programa: selecione o texto e aperte.</span></div>
+        <kbd id="kbdWinCorrigir">Ctrl + Alt + K</kbd>
+        <button id="mudarWindows" title="Abre a janela Fixa - configurar">Mudar</button>
+      </div>
+      <div class="atalho">
+        <div class="info"><b>No Windows: menu</b><span>Corrigir, formal, mais curto, mais simples ou traduzir.</span></div>
+        <kbd id="kbdWinMenu">Ctrl + Alt + J</kbd>
+      </div>
+    </div>
+    <details class="mouse">
+      <summary>🖱️ Usar um botão do mouse (Logitech, Redragon)</summary>
+      <p class="intro">No programa do mouse, ligue um botão a <b id="mouseCorrigir">Ctrl + Alt + K</b> (corrigir) ou <b id="mouseMenu">Ctrl + Alt + J</b> (menu). Funciona em qualquer programa.</p>
+      <div class="progs">
+        <div class="prog" data-prog="logi"><b>Logi Options+</b><span class="onde">Botões › Atalho de teclado</span><button hidden>Abrir</button><small hidden>não instalado</small></div>
+        <div class="prog" data-prog="ghub"><b>G HUB</b><span class="onde">Atribuições › Teclas</span><button hidden>Abrir</button><small hidden>não instalado</small></div>
+        <div class="prog" data-prog="redragon"><b>Redragon</b><span class="onde">Combinação de teclas</span><button hidden>Abrir</button><small hidden>não instalado</small></div>
+      </div>
+    </details>
+  </div>
+  </section>
+
+  <!-- ================= HISTÓRICO ================= -->
+  <section data-aba="historico" hidden>
+  <div class="cartao" id="cartaoSemana">
+    <h2>📊 Seus erros nesta semana</h2>
+    <p class="desc">O que a Fixa mais corrigiu no Chrome (só no modo Corrigir). Guarda só contagens, nunca o texto.</p>
+    <div id="semana"></div>
+  </div>
+
+  <div class="cartao">
+    <h2>🕘 Histórico</h2>
+    <p class="desc">As últimas 10 correções feitas no Chrome, para recuperar o texto original. Ficam só neste Chrome, neste computador.</p>
+    <div class="linha" style="justify-content:space-between">
+      <label class="chave-liga"><input type="checkbox" id="guardarHistorico"> Guardar as últimas correções</label>
+      <button class="link" id="apagarHistorico">Apagar histórico</button>
+    </div>
+    <div id="listaHistorico"></div>
+  </div>
+  </section>
+</div>
+<div id="toast"></div>
+<script src="opcoes.js"></script>
+</body>
+</html>
