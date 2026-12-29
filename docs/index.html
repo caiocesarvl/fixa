@@ -13,7 +13,7 @@
   body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo)}
   a{color:var(--azul)} @media (prefers-color-scheme:dark){a{color:#7aa7ff}}
   .faixa{height:6px;background:linear-gradient(90deg,var(--vermelho) 0 25%,var(--amarelo) 25% 50%,var(--azul) 50% 75%,var(--verde) 75%)}
-  header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
+  header,main,footer{max-width:1376px;margin:0 auto;padding:0 28px}
   nav{display:flex;align-items:center;gap:10px;padding:18px 0}
   nav img{width:36px;height:36px} nav b{font-size:20px} nav .esp{flex:1}
   .idioma{border:1px solid var(--borda);background:var(--cartao);color:var(--texto);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
@@ -38,18 +38,18 @@
   .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .item{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px}
   .item .ic{font-size:26px} .item h3{margin:6px 0 4px;font-size:17px} .item p{margin:0;color:var(--suave);font-size:15px}
-  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .passos li{counter-increment:p;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px 16px 16px 60px;position:relative}
   .passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:700}
   code{background:var(--borda);padding:1px 6px;border-radius:6px;font-size:.92em}
   .provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .provs span{border:1px solid var(--borda);background:var(--cartao);border-radius:999px;padding:4px 12px;font-size:14px}
-  .motivos{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+  .motivos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 32px}
   .motivos>div{border-left:4px solid var(--azul);padding-left:16px}
   .motivos>div:nth-child(1){border-color:var(--vermelho)} .motivos>div:nth-child(2){border-color:var(--amarelo)} .motivos>div:nth-child(4){border-color:var(--verde)}
   .motivos h3{margin:0 0 4px;font-size:18px} .motivos p{margin:0;color:var(--suave)}
   .talvez{margin:28px 0 0;color:var(--suave)} .talvez b{color:var(--texto)}
-  @media (max-width:760px){.motivos{grid-template-columns:1fr}}
-  .tabela{width:min(1320px,calc(100vw - 56px));margin-left:50%;transform:translateX(-50%);overflow-x:auto;border:1px solid var(--borda);border-radius:14px;background:var(--cartao)}
+  @media (max-width:1100px){.motivos{grid-template-columns:1fr 1fr}} @media (max-width:760px){.motivos{grid-template-columns:1fr}}
+  .tabela{overflow-x:auto;border:1px solid var(--borda);border-radius:14px;background:var(--cartao)}
   table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:960px;font-size:14px}
   th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--borda)}
   tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
@@ -61,8 +61,8 @@
   details{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:10px} summary{cursor:pointer;font-weight:600}
   details p{margin:8px 0 0;color:var(--suave)}
   footer{padding:32px 20px 48px;color:var(--suave);font-size:14px;text-align:center}
-  @media (max-width:760px){.topo{grid-template-columns:1fr}.grade{grid-template-columns:1fr}}
-  [data-en]{display:none} html[lang=en] [data-pt]{display:none} html[lang=en] [data-en]{display:revert}
+  @media (max-width:760px){.topo{grid-template-columns:1fr}.grade{grid-template-columns:1fr}.passos{grid-template-columns:1fr}}
+  [data-en]{display:none} html:not([lang|=pt]) [data-pt]{display:none} html:not([lang|=pt]) [data-en]{display:revert}
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@
   <nav>
     <img src="icone128.png" alt=""><b>Fixa</b><span class="esp"></span>
     <a href="https://github.com/caiocesarvl/fixa" data-pt>Código no GitHub</a><a href="https://github.com/caiocesarvl/fixa" data-en>Code on GitHub</a>
-    <button class="idioma" id="idioma">English</button>
+    <select class="idioma" id="idioma" aria-label="Idioma / Language"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option></select>
   </nav>
   <div class="topo">
     <div>
@@ -89,10 +89,10 @@
     </div>
     <div class="demo" aria-hidden="true">
       <div class="campo" data-pt>Oi, <del>agente</del> <ins>a gente</ins> se <del>ve</del> <ins>vê</ins> amanhã<ins>,</ins> <del>as</del> <ins>às</ins> 10h<ins>?</ins></div>
-      <div class="campo" data-en>Hi, <del>their</del> <ins>there</ins>! See you tomorrow at 10<del>am</del> <ins>a.m.</ins><ins>?</ins></div>
+      <div class="campo" data-en>I <del>beleive</del> <ins>believe</ins> <del>your</del> <ins>you're</ins> right<ins>.</ins></div>
       <div class="balao">
         <b><img src="icone128.png" alt=""><span data-pt>Sugestão da Fixa</span><span data-en>Fixa suggestion</span></b>
-        <span data-pt>Oi, a gente se vê amanhã, às 10h?</span><span data-en>Hi, there! See you tomorrow at 10 a.m.?</span>
+        <span data-pt>Oi, a gente se vê amanhã, às 10h?</span><span data-en>I believe you're right.</span>
         <div class="acoes"><span data-pt>Ignorar</span><span data-en>Ignore</span><span class="ok" data-pt>Aplicar</span><span class="ok" data-en>Apply</span></div>
       </div>
     </div>
@@ -123,7 +123,7 @@
       <div class="item"><div class="ic">✨</div><h3 data-pt>Correção automática</h3><h3 data-en>Automatic correction</h3><p data-pt>Nos sites que você escolher, pare de digitar e a sugestão aparece. Aplicar ou ignorar, num clique.</p><p data-en>On the sites you pick, stop typing and a suggestion appears. Apply or ignore in one click.</p></div>
       <div class="item"><div class="ic">🤖</div><h3 data-pt>A IA é sua escolha</h3><h3 data-en>You choose the AI</h3><p data-pt>Gemini (faixa grátis), Claude, OpenAI, Mistral, ou Ollama e LM Studio no seu computador, sem nada sair da máquina.</p><p data-en>Gemini (free tier), Claude, OpenAI, Mistral, or Ollama and LM Studio on your computer, with nothing leaving it.</p></div>
       <div class="item"><div class="ic">✍️</div><h3 data-pt>Do seu jeito</h3><h3 data-en>Your way</h3><p data-pt>Diga como você escreve, proteja nomes e siglas que a IA nunca deve mudar e escolha o tom de cada site.</p><p data-en>Describe how you write, protect names and acronyms the AI must never change, and set a tone per site.</p></div>
-      <div class="item"><div class="ic">🔒</div><h3 data-pt>Bloqueia o que é sensível</h3><h3 data-en>Blocks what's sensitive</h3><p data-pt>Não roda em bancos, governo, saúde e gerenciadores de senha. Textos com CPF, SSN, cartão ou IBAN nunca são enviados.</p><p data-en>Doesn't run on banks, government, health or password managers. Text with a card number, IBAN, SSN or CPF is never sent.</p></div>
+      <div class="item"><div class="ic">🔒</div><h3 data-pt>Bloqueia o que é sensível</h3><h3 data-en>Blocks what's sensitive</h3><p data-pt>Não roda nos sites de bancos, governo, saúde e gerenciadores de senha da lista. Bloqueia textos em que detecta CPF, SSN, cartão ou IBAN.</p><p data-en>Doesn't run on the bank, government, health and password manager sites on its list. Blocks text where it detects a card number, IBAN, SSN or CPF.</p></div>
       <div class="item"><div class="ic">🌍</div><h3 data-pt>Em vários idiomas</h3><h3 data-en>Many languages</h3><p data-pt>Corrige no idioma do texto. Interface em português e inglês, e tradução entre 18 idiomas.</p><p data-en>Corrects in the text's own language. Interface in Portuguese and English, translation across 18 languages.</p></div>
     </div>
   </section>
@@ -131,8 +131,8 @@
   <section>
     <h2 data-pt>Seus textos não passam por nós</h2>
     <h2 data-en>Your texts never go through us</h2>
-    <p class="sub" data-pt>Não existe servidor da Fixa. O texto vai direto do seu computador para a IA que você escolheu, com a sua chave, guardada só no seu computador (criptografada pelo Windows). Com uma IA local, nada sai da máquina.</p>
-    <p class="sub" data-en>There is no Fixa server. Text goes straight from your computer to the AI you chose, with your own key, stored only on your computer (encrypted by Windows). With a local AI, nothing leaves the machine.</p>
+    <p class="sub" data-pt>Não existe servidor da Fixa. O texto vai direto do seu computador para a IA que você escolheu, com a sua chave, guardada só no seu computador. Com uma IA local, nada sai da máquina.</p>
+    <p class="sub" data-en>There is no Fixa server. Text goes straight from your computer to the AI you chose, with your own key, stored only on your computer. With a local AI, nothing leaves the machine.</p>
     <div class="provs"><span>Gemini</span><span>Claude</span><span>OpenAI</span><span>Mistral</span><span>Ollama</span><span>LM Studio</span><span data-pt>Outro compatível com OpenAI</span><span data-en>Any OpenAI-compatible</span></div>
   </section>
 
@@ -198,10 +198,10 @@
 
   <section>
     <h2 data-pt>Perguntas</h2><h2 data-en>Questions</h2>
-    <details><summary data-pt>É grátis mesmo?</summary><summary data-en>Is it really free?</summary><p data-pt>A Fixa é grátis e de código aberto. Você só paga a IA se escolher uma paga. O Gemini tem faixa grátis, e Ollama ou LM Studio rodam no seu computador sem custo.</p><p data-en>Fixa is free and open source. You only pay for the AI if you pick a paid one. Gemini has a free tier, and Ollama or LM Studio run on your computer at no cost.</p></details>
-    <details><summary data-pt>Na faixa grátis do Gemini, o Google vê meus textos?</summary><summary data-en>On Gemini's free tier, does Google see my texts?</summary><p data-pt>Na faixa grátis, o Google pode usar os textos para melhorar os modelos. Para textos sigilosos, use uma chave paga ou uma IA local.</p><p data-en>On the free tier, Google may use the texts to improve its models. For confidential text, use a paid key or a local AI.</p></details>
-    <details><summary data-pt>E se a cota grátis acabar?</summary><summary data-en>What if the free quota runs out?</summary><p data-pt>A Fixa tenta outros modelos do Gemini sozinha e, se você tiver Ollama ou LM Studio abertos, usa um deles como reserva. Um limite diário protege a sua cota.</p><p data-en>Fixa tries other Gemini models by itself and, if Ollama or LM Studio is running, uses it as a backup. A daily limit protects your quota.</p></details>
-    <details><summary data-pt>Funciona no Mac ou no Edge?</summary><summary data-en>Does it work on Mac or Edge?</summary><p data-pt>A parte de atalhos em qualquer programa é só para Windows. A extensão é feita para o Chrome.</p><p data-en>The any-program shortcut part is Windows-only. The extension is built for Chrome.</p></details>
+    <details><summary><span data-pt>É grátis mesmo?</span><span data-en>Is it really free?</span></summary><p data-pt>A Fixa é grátis e de código aberto. Você só paga a IA se escolher uma paga. O Gemini tem faixa grátis, e Ollama ou LM Studio rodam no seu computador sem custo.</p><p data-en>Fixa is free and open source. You only pay for the AI if you pick a paid one. Gemini has a free tier, and Ollama or LM Studio run on your computer at no cost.</p></details>
+    <details><summary><span data-pt>Na faixa grátis do Gemini, o Google vê meus textos?</span><span data-en>On Gemini's free tier, does Google see my texts?</span></summary><p data-pt>Na faixa grátis, o Google pode usar os textos para melhorar os modelos. Para textos sigilosos, use uma chave paga ou uma IA local.</p><p data-en>On the free tier, Google may use the texts to improve its models. For confidential text, use a paid key or a local AI.</p></details>
+    <details><summary><span data-pt>E se a cota grátis acabar?</span><span data-en>What if the free quota runs out?</span></summary><p data-pt>A Fixa tenta outros modelos do Gemini sozinha e, se você tiver Ollama ou LM Studio abertos, usa um deles como reserva. Um limite diário protege a sua cota.</p><p data-en>Fixa tries other Gemini models by itself and, if Ollama or LM Studio is running, uses it as a backup. A daily limit protects your quota.</p></details>
+    <details><summary><span data-pt>Funciona no Mac ou no Edge?</span><span data-en>Does it work on Mac or Edge?</span></summary><p data-pt>A parte de atalhos em qualquer programa é só para Windows. A extensão é feita para o Chrome.</p><p data-en>The any-program shortcut part is Windows-only. The extension is built for Chrome.</p></details>
   </section>
 </main>
 
@@ -209,15 +209,10 @@
   <div class="faixa" style="max-width:120px;margin:0 auto 16px;border-radius:3px"></div>
   <span data-pt>Fixa · código aberto, licença MIT · <a href="https://github.com/caiocesarvl/fixa">GitHub</a></span>
   <span data-en>Fixa · open source, MIT license · <a href="https://github.com/caiocesarvl/fixa">GitHub</a></span>
+  <p data-pt>A Fixa é um projeto independente, sem ligação com Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot ou LanguageTool. Nomes e marcas pertencem aos seus donos.</p>
+  <p data-en>Fixa is an independent project, not affiliated with Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot or LanguageTool. Names and trademarks belong to their owners.</p>
 </footer>
 
-<script>
-  const html = document.documentElement, botao = document.getElementById("idioma");
-  const aplicar = (l) => { html.lang = l === "en" ? "en" : "pt-BR"; botao.textContent = l === "en" ? "Português" : "English";
-    document.title = l === "en" ? "Fixa: text corrector with the AI you choose" : "Fixa: corretor de texto com a IA que você escolher"; };
-  let atual = new URLSearchParams(location.search).get("lang") || localStorage.getItem("idioma") || (navigator.language.startsWith("pt") ? "pt" : "en");
-  aplicar(atual);
-  botao.onclick = () => { atual = atual === "en" ? "pt" : "en"; localStorage.setItem("idioma", atual); aplicar(atual); };
-</script>
+<script src="idiomas.js"></script>
 </body>
 </html>

@@ -80,7 +80,7 @@ Para usar:
 - **Histórico:** as últimas 10 correções do Chrome, para recuperar o texto original. Fica só no seu computador e pode ser desligado.
 - **Procurar IA no seu computador:** nas opções, acha o Ollama ou o LM Studio aberto e os modelos baixados.
 - **Idiomas:** a interface fica em português ou inglês (segue o Chrome e o Windows, ou escolha nas opções). A tradução vai do seu idioma para outro que você escolher, entre 18. A correção sempre mantém o idioma do texto.
-- **Dados sensíveis:** textos com CPF, número de cartão, IBAN ou Social Security Number (EUA) nunca são enviados. A lista de bloqueio inclui bancos e governos do Brasil e de fora.
+- **Dados sensíveis:** textos em que a Fixa detecta CPF, número de cartão, IBAN ou Social Security Number (EUA) são bloqueados. Nenhum detector é perfeito: confira antes de enviar algo sigiloso. A lista de bloqueio inclui bancos e governos do Brasil e de fora.
 
 O seu jeito de escrever e as palavras protegidas ficam iguais no Chrome e no Windows (pela ponte). A IA, o modelo e a chave são separados: dá até para usar uma IA em cada um.
 

@@ -25,7 +25,7 @@ It has two parts:
 
 With any provider:
 - Banks, government, password and health sites are **blocked**.
-- Text containing a **CPF (Brazilian ID) or card number is never sent**.
+- Text in which a **CPF (Brazilian ID) or card number** is detected is **blocked** before sending.
 
 ### Where to get a key
 - **Gemini:** aistudio.google.com > **Get API key**. Don't enable billing if you want to stay on the free tier. The quota resets daily.
@@ -92,7 +92,7 @@ How to use:
 - **History:** the last 10 corrections made in Chrome, to get the original text back. Stored only on your computer, and it can be turned off.
 - **Find AI on your computer:** in the options, finds a running Ollama or LM Studio and the models you have downloaded.
 - **Languages:** the interface is in Portuguese or English (it follows Chrome and Windows, or pick one in the options). Translation goes from your language to another one you choose, out of 18. Corrections always keep the text's language.
-- **Sensitive data:** texts with a CPF, card number, IBAN or US Social Security Number are never sent. The block list covers banks and government sites in Brazil and abroad.
+- **Sensitive data:** texts in which a CPF, card number, IBAN or US Social Security Number is detected are blocked. No detector is perfect, so check before sending confidential text. The block list covers banks and government sites in Brazil and abroad.
 
 Your writing style and protected words stay the same in Chrome and Windows (through the bridge). The AI, model and key are separate: you can even use a different AI in each.
 
