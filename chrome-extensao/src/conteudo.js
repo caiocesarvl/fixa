@@ -64,6 +64,7 @@ const ESTILO = `
   button{border:1px solid #c9cfdb;background:#fff;color:#1b1f2a;border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit}
   button.ok{background:#2463d6;color:#fff;border-color:#2463d6}
   del{color:#c5221f} ins{color:#1e8e3e;text-decoration:none;font-weight:600}
+  del+ins{margin-left:4px}
   .r{font-size:12px;color:#5d6678;margin:-2px 0 6px}
   .curto{width:auto;padding:8px 10px}
   .curto .a{margin:0}

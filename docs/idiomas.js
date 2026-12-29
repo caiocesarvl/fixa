@@ -7,11 +7,6 @@ const TEXTOS = {
   "Download for free": ["Descargar gratis", "Kostenlos herunterladen", "Télécharger gratuitement"],
   "Compare": ["Comparar", "Vergleichen", "Comparer"],
   "Windows 10/11 and Google Chrome. Open source (MIT). No account, no server of ours.": ["Windows 10/11 y Google Chrome. Código abierto (MIT). Sin cuenta y sin servidor nuestro.", "Windows 10/11 und Google Chrome. Open Source (MIT). Kein Konto, kein Server von uns.", "Windows 10/11 et Google Chrome. Open source (MIT). Sans compte, sans serveur à nous."],
-  "I <del>beleive</del> <ins>believe</ins> <del>your</del> <ins>you're</ins> right<ins>.</ins>": ["<del>Haber</del> <ins>A ver</ins> si nos vemos <del>mañna</del> <ins>mañana</ins><ins>.</ins>", "Ich <del>weis</del> <ins>weiß</ins><ins>,</ins> <del>das</del> <ins>dass</ins> du recht hast<ins>.</ins>", "On <del>ce</del> <ins>se</ins> voit demain <del>a</del> <ins>à</ins> 10 h<ins>.</ins>"],
-  "Fixa suggestion": ["Sugerencia de Fixa", "Vorschlag von Fixa", "Suggestion de Fixa"],
-  "I believe you're right.": ["A ver si nos vemos mañana.", "Ich weiß, dass du recht hast.", "On se voit demain à 10 h."],
-  "Ignore": ["Ignorar", "Ignorieren", "Ignorer"],
-  "Apply": ["Aplicar", "Übernehmen", "Appliquer"],
   "Why install it": ["Por qué instalarla", "Warum installieren", "Pourquoi l'installer"],
   "So you can stop copying text into an AI chat, asking for a fix and pasting it back.": ["Para dejar de copiar el texto en un chat de IA, pedir la corrección y volver a pegarlo.", "Damit du Texte nicht mehr in einen KI-Chat kopieren, korrigieren lassen und zurückkopieren musst.", "Pour ne plus copier votre texte dans un chat d'IA, demander une correction et le recoller."],
   "Fixes text where you are": ["Corrige donde estás", "Korrigiert, wo du gerade schreibst", "Corrige là où vous écrivez"],
@@ -36,7 +31,7 @@ const TEXTOS = {
   "Blocks what's sensitive": ["Bloquea lo sensible", "Blockiert Sensibles", "Bloque ce qui est sensible"],
   "Doesn't run on the bank, government, health and password manager sites on its list. Blocks text where it detects a card number, IBAN, SSN or CPF.": ["No funciona en los sitios de bancos, gobierno, salud y gestores de contraseñas de su lista. Bloquea los textos en los que detecta tarjeta, IBAN, SSN o CPF.", "Läuft nicht auf den Seiten von Banken, Behörden, Gesundheitsdiensten und Passwortmanagern in seiner Liste. Blockiert Texte, in denen eine Kartennummer, IBAN, SSN oder CPF erkannt wird.", "Ne fonctionne pas sur les sites de banques, d'administrations, de santé et de gestion de mots de passe de sa liste. Bloque les textes où une carte, un IBAN, un SSN ou un CPF est détecté."],
   "Many languages": ["Muchos idiomas", "Viele Sprachen", "De nombreuses langues"],
-  "Corrects in the text's own language. Interface in Portuguese and English, translation across 18 languages.": ["Corrige en el idioma del texto. Interfaz en portugués e inglés, y traducción entre 18 idiomas.", "Korrigiert in der Sprache des Textes. Oberfläche auf Portugiesisch und Englisch, Übersetzung zwischen 18 Sprachen.", "Corrige dans la langue du texte. Interface en portugais et en anglais, traduction entre 18 langues."],
+  "Corrects in the text's own language. Interface in English, Portuguese, Spanish, German and French, translation across 18 languages.": ["Corrige en el idioma del texto. Interfaz en español, inglés, portugués, alemán y francés, y traducción entre 18 idiomas.", "Korrigiert in der Sprache des Textes. Oberfläche auf Deutsch, Englisch, Portugiesisch, Spanisch und Französisch, Übersetzung zwischen 18 Sprachen.", "Corrige dans la langue du texte. Interface en français, anglais, portugais, espagnol et allemand, traduction entre 18 langues."],
   "Your texts never go through us": ["Tus textos no pasan por nosotros", "Deine Texte laufen nie über uns", "Vos textes ne passent jamais par nous"],
   "There is no Fixa server. Text goes straight from your computer to the AI you chose, with your own key, stored only on your computer. With a local AI, nothing leaves the machine.": ["No existe un servidor de Fixa. El texto va directo de tu ordenador a la IA que elegiste, con tu propia clave, guardada solo en tu ordenador. Con una IA local, nada sale del equipo.", "Es gibt keinen Fixa-Server. Der Text geht direkt von deinem Computer an die KI deiner Wahl, mit deinem eigenen Schlüssel, der nur auf deinem Computer liegt. Mit einer lokalen KI verlässt nichts das Gerät.", "Il n'y a pas de serveur Fixa. Le texte va directement de votre ordinateur à l'IA choisie, avec votre propre clé, conservée uniquement sur votre ordinateur. Avec une IA locale, rien ne quitte la machine."],
   "Any OpenAI-compatible": ["Cualquiera compatible con OpenAI", "Alle OpenAI-kompatiblen", "Tout service compatible OpenAI"],
@@ -103,6 +98,7 @@ const TEXTOS = {
   "Questions, ideas or bugs: <a href=\"mailto:fixa.snack022@passinbox.com\">fixa.snack022@passinbox.com</a> or <a href=\"https://github.com/caiocesarvl/fixa/issues\">on GitHub</a>.": ["Dudas, ideas o errores: <a href=\"mailto:fixa.snack022@passinbox.com\">fixa.snack022@passinbox.com</a> o <a href=\"https://github.com/caiocesarvl/fixa/issues\">en GitHub</a>.", "Fragen, Ideen oder Fehler: <a href=\"mailto:fixa.snack022@passinbox.com\">fixa.snack022@passinbox.com</a> oder <a href=\"https://github.com/caiocesarvl/fixa/issues\">auf GitHub</a>.", "Questions, idées ou bugs : <a href=\"mailto:fixa.snack022@passinbox.com\">fixa.snack022@passinbox.com</a> ou <a href=\"https://github.com/caiocesarvl/fixa/issues\">sur GitHub</a>."],
   "Fixa is an independent project, not affiliated with Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot or LanguageTool. Names and trademarks belong to their owners.": ["Fixa es un proyecto independiente, sin relación con Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot ni LanguageTool. Los nombres y marcas pertenecen a sus dueños.", "Fixa ist ein unabhängiges Projekt ohne Verbindung zu Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot oder LanguageTool. Namen und Marken gehören ihren Inhabern.", "Fixa est un projet indépendant, sans lien avec Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot ou LanguageTool. Les noms et marques appartiennent à leurs propriétaires."],
   "Fixa · open source, MIT license · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>": ["Fixa · código abierto, licencia MIT · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>", "Fixa · Open Source, MIT-Lizenz · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>", "Fixa · open source, licence MIT · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>"],
+  "Example in Chrome, with made-up text.": ["Ejemplo en Chrome, con texto inventado.", "Beispiel in Chrome, mit erfundenem Text.", "Exemple dans Chrome, avec un texte inventé."],
 };
 
 const TITULOS = {
@@ -122,6 +118,7 @@ const pedacos = [...document.querySelectorAll("[data-en]")]
 function aplicarIdioma(l) {
   document.documentElement.lang = l === "pt" ? "pt-BR" : l;
   document.title = TITULOS[l];
+  document.getElementById("exemplo").src = `exemplo-${l}.gif`;
   const i = ORDEM.indexOf(l);
   for (const p of pedacos) p.e.innerHTML = (i >= 0 && TEXTOS[p.en]?.[i]) || p.en;
 }

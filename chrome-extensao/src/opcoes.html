@@ -211,7 +211,7 @@
     <h2>🌍 Idiomas</h2>
     <p class="desc">Traduzir: o que estiver no seu idioma vai para o outro; o resto vem para o seu idioma. A correção sempre mantém o idioma do texto.</p>
     <div class="grade idiomas">
-      <label>Idioma da Fixa<select id="idiomaInterface"><option value="auto">Automático (do Chrome)</option><option value="pt">Português</option><option value="en">English</option></select></label>
+      <label>Idioma da Fixa<select id="idiomaInterface"><option value="auto">Automático (do Chrome)</option><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
       <label>Meu idioma<select id="meuIdioma"></select></label>
       <label>Traduzir para<select id="traduzirPara"></select></label>
     </div>
@@ -257,7 +257,7 @@
 
   <div class="cartao">
     <h2>🔒 Sites bloqueados <span class="pilula erro" id="contaBloq">0</span></h2>
-    <p class="desc">Aqui nada é enviado à IA, nem pelo atalho. Vale também para subdomínios: <b>gov.br</b> cobre <b>receita.fazenda.gov.br</b>. Textos com CPF, SSN, número de cartão ou IBAN também nunca são enviados.</p>
+    <p class="desc">Aqui nada é enviado à IA, nem pelo atalho. Vale também para subdomínios: <b>gov.br</b> cobre <b>receita.fazenda.gov.br</b>. Textos em que a Fixa detecta CPF, SSN, número de cartão ou IBAN também são bloqueados.</p>
     <div class="linha"><input id="novoBloq" placeholder="Bloquear site, ex.: meubanco.com.br"><button id="addBloq">Bloquear</button></div>
     <details><summary>Ver a lista</summary><div class="chips" id="chipsBloq"></div>
       <button class="link" id="restaurarBloq">Restaurar a lista padrão</button></details>

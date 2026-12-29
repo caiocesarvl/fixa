@@ -140,8 +140,8 @@ function Novo-Combo($rotulo, $x) {
   $f.Controls.AddRange(@($l, $c)); $c
 }
 $cbInterface = Novo-Combo (T 'Idioma da Fixa') 22
-foreach ($o in @((T 'Automático (do Windows)'), 'Português', 'English')) { [void]$cbInterface.Items.Add($o) }
-$cbInterface.SelectedIndex = [Math]::Max(0, [array]::IndexOf(@('auto', 'pt', 'en'), "$($cfg.idiomaInterface)"))
+foreach ($o in @((T 'Automático (do Windows)'), 'Português', 'English', 'Español', 'Deutsch', 'Français')) { [void]$cbInterface.Items.Add($o) }
+$cbInterface.SelectedIndex = [Math]::Max(0, [array]::IndexOf(@('auto', 'pt', 'en', 'es', 'de', 'fr'), "$($cfg.idiomaInterface)"))
 $cbMeu = Novo-Combo (T 'Meu idioma') 164
 $cbPara = Novo-Combo (T 'Traduzir para') 306
 foreach ($c in @($cbMeu, $cbPara)) { foreach ($k in $idsIdioma) { [void]$c.Items.Add($IDIOMAS[$k][0]) } }
@@ -175,7 +175,7 @@ $bSalvar.Add_Click({
     $utf8 = New-Object Text.UTF8Encoding $false
     [IO.File]::WriteAllText($arqAtalhos, (@{ corrigir = $script:escolhido.corrigir; menu = $script:escolhido.menu } | ConvertTo-Json), $utf8)
     $c = Get-Content $arqConfig -Raw -Encoding UTF8 | ConvertFrom-Json
-    $novosIdiomas = [ordered]@{ idiomaInterface = @('auto', 'pt', 'en')[$cbInterface.SelectedIndex]; meuIdioma = $idsIdioma[$cbMeu.SelectedIndex]; traduzirPara = $idsIdioma[$cbPara.SelectedIndex] }
+    $novosIdiomas = [ordered]@{ idiomaInterface = @('auto', 'pt', 'en', 'es', 'de', 'fr')[$cbInterface.SelectedIndex]; meuIdioma = $idsIdioma[$cbMeu.SelectedIndex]; traduzirPara = $idsIdioma[$cbPara.SelectedIndex] }
     $mudou = "$($c.estilo)" -ne $est.Text.Trim()
     foreach ($k in $novosIdiomas.Keys) { if ("$($c.$k)" -ne $novosIdiomas[$k]) { $mudou = $true } }
     if ($mudou) {

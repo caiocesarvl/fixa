@@ -1,7 +1,10 @@
 // Idiomas da Fixa.
-// - Interface: português ou inglês. O texto em português é a chave; EN guarda a tradução.
+// - Interface: português, inglês, espanhol, alemão ou francês. O texto em português é a chave;
+//   EN guarda o inglês e textos.js guarda os outros três.
 //   t("Salvo ✓") devolve "Saved ✓" quando a interface está em inglês. {x} é trocado pelo valor.
 // - Tradução: "meu idioma" e "traduzir para" (o pedido à IA usa o nome do idioma em inglês).
+
+import { TEXTOS } from "./textos.js";
 
 export const IDIOMAS = {
   "pt-BR": ["Português (Brasil)", "Brazilian Portuguese", "PT"],
@@ -49,33 +52,43 @@ export const sigla = (c) => (IDIOMAS[c] || IDIOMAS.en)[2];
 // ---------- interface ----------
 let IDIOMA = "pt"; // até alguém chamar definirIdioma (os testes rodam em português)
 export const idiomaAtual = () => IDIOMA;
-// pref: "auto", "pt" ou "en"
+export const INTERFACES = ["pt", "en", "es", "de", "fr"];
+// pref: "auto" (o do navegador) ou um dos códigos acima
 export function idiomaDe(pref) {
-  if (pref === "pt" || pref === "en") return pref;
-  return /^pt/i.test(idiomaDoNavegador()) ? "pt" : "en";
+  if (INTERFACES.includes(pref)) return pref;
+  const base = String(idiomaDoNavegador()).slice(0, 2).toLowerCase();
+  return INTERFACES.includes(base) ? base : "en";
 }
-export function definirIdioma(i) { IDIOMA = i === "en" ? "en" : "pt"; return IDIOMA; }
+export function definirIdioma(i) { IDIOMA = INTERFACES.includes(i) ? i : "pt"; return IDIOMA; }
+
+// Tradução de um texto, ou undefined quando não há.
+function traducao(pt) {
+  if (IDIOMA === "pt" || !Object.hasOwn(EN, pt)) return undefined;
+  return IDIOMA === "en" ? EN[pt] : TEXTOS[pt]?.[["es", "de", "fr"].indexOf(IDIOMA)] ?? EN[pt];
+}
 
 export function t(pt, vars) {
-  let s = IDIOMA === "en" && EN[pt] !== undefined ? EN[pt] : pt;
+  let s = traducao(pt) ?? pt;
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
   return s;
 }
 
 // Traduz os textos fixos de uma página (texto, placeholder, title, aria-label).
 export function traduzirPagina(raiz = document.body) {
-  document.documentElement.lang = IDIOMA === "en" ? "en" : "pt-BR";
-  if (IDIOMA !== "en") return;
-  if (EN[document.title]) document.title = EN[document.title];
+  document.documentElement.lang = IDIOMA === "pt" ? "pt-BR" : IDIOMA;
+  if (IDIOMA === "pt") return;
+  document.title = t(document.title);
   const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const bruto = n.textContent, limpo = bruto.trim();
-    if (limpo && EN[limpo] !== undefined) n.textContent = bruto.replace(limpo, EN[limpo]);
+    const novo = limpo && traducao(limpo);
+    if (novo) n.textContent = bruto.replace(limpo, () => novo).replace(/\s+(?=,)/, "");
   }
   for (const el of raiz.querySelectorAll("[placeholder],[title],[aria-label]")) {
     for (const a of ["placeholder", "title", "aria-label"]) {
       const v = el.getAttribute(a);
-      if (v && EN[v] !== undefined) el.setAttribute(a, EN[v]);
+      const novo = v && traducao(v);
+      if (novo) el.setAttribute(a, novo);
     }
   }
 }
@@ -166,7 +179,7 @@ const EN = {
   "🔒 Sites bloqueados": "🔒 Blocked sites",
   "Aqui nada é enviado à IA, nem pelo atalho. Vale também para subdomínios:": "Nothing is sent to the AI here, not even with the shortcut. Subdomains count too:",
   "cobre": "covers",
-  ". Textos com CPF, SSN, número de cartão ou IBAN também nunca são enviados.": ". Texts with an ID number (CPF, SSN), a card number or an IBAN are never sent either.",
+  ". Textos em que a Fixa detecta CPF, SSN, número de cartão ou IBAN também são bloqueados.": ". Texts where Fixa detects an ID number (CPF, SSN), a card number or an IBAN are blocked too.",
   "Bloquear": "Block", "Bloquear site, ex.: meubanco.com.br": "Block a site, e.g. mybank.com", "Ver a lista": "See the list",
   "Restaurar a lista padrão": "Restore the default list",
   "Digite um endereço como outlook.live.com": "Type an address like outlook.live.com",
@@ -243,7 +256,8 @@ const EN = {
   "📊 Seus erros nesta semana": "📊 Your mistakes this week",
   "O que a Fixa mais corrigiu no Chrome (só no modo Corrigir). Guarda só contagens, nunca o texto.": "What Fixa corrected most in Chrome (Correct mode only). Only counts are kept, never the text.",
   "Nenhuma correção nesta semana ainda.": "No corrections this week yet.", "Textos corrigidos: ": "Texts corrected: ", " (semana passada: {n})": " (last week: {n})",
-  "Acentos": "Accents", "Vírgulas": "Commas", "Crase": "Crasis (à)", "Pontuação": "Punctuation", "Maiúsculas": "Capitalization", "Palavras e concordância": "Words and agreement",  // ---- erros dos provedores ----
+  "Acentos": "Accents", "Vírgulas": "Commas", "Crase": "Crasis (à)", "Pontuação": "Punctuation", "Maiúsculas": "Capitalization", "Palavras e concordância": "Words and agreement",
+  // ---- erros dos provedores ----
   "Falta a chave do {n} nas opções da extensão.": "The {n} key is missing in the extension options.",
   "Informe o endereço do servidor nas opções da extensão.": "Enter the server address in the extension options.",
   "Escolha o modelo do {n} nas opções (use \"Buscar modelos\").": "Choose the {n} model in the options (use \"Find models\").",

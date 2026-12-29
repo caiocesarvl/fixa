@@ -1,12 +1,14 @@
 # Fixa
 
+**English** · [Português](LEIA-ME.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+
 **[Download Fixa.zip](https://github.com/caiocesarvl/fixa/releases/latest)** · [Website and comparison with other checkers](https://caiocesarvl.github.io/fixa/?lang=en)
 
-*[Versão em português: LEIA-ME.md](LEIA-ME.md)*
+![Example of Fixa correcting text in Chrome](https://caiocesarvl.github.io/fixa/exemplo-en.gif)
 
 Proofreads and rewrites text with the AI you choose: **Gemini** (has a free tier), **Claude**, **OpenAI**, **Mistral** or a **local model** on your own computer (Ollama or LM Studio). Text goes straight from your computer to the provider you picked; there is no Fixa server in between.
 
-The interface is in Brazilian Portuguese, and the default prompt corrects Portuguese text, but the models handle other languages too.
+The interface is available in English, Portuguese, Spanish, German and French. Corrections keep the text's own language.
 
 It has two parts:
 - **Windows:** select text in any program and press **Ctrl + Alt + K** (correct) or **Ctrl + Alt + J** (menu: correct, formal, shorter, simpler).
@@ -60,7 +62,7 @@ In your mouse software, map a button to **Ctrl + Alt + K** (correct) or **Ctrl +
 - **Redragon:** Combination key
 
 ## Install in Chrome
-First build the `dist` folder (needs [Node.js](https://nodejs.org)):
+The downloaded zip already has the `dist` folder ready. If you cloned the code, build it first (needs [Node.js](https://nodejs.org)):
 
 ```powershell
 cd chrome-extensao
@@ -70,14 +72,14 @@ npm run build
 
 1. In `chrome://extensions`, turn on **Developer mode** (leave it on).
 2. Click **Load unpacked** and choose the `chrome-extensao\dist` folder.
-3. Click the macaw in the Chrome toolbar > **Abrir opções** (Open options). Pick the AI, paste the key and click **Testar conexão** (Test connection).
+3. Click the macaw in the Chrome toolbar > **Open options**. Pick the AI, paste the key and click **Test connection**.
    - With any provider other than Gemini, Chrome asks for permission to reach its server. This happens only once.
-   - **Buscar modelos** (Find models) lists the available models. In local mode, it shows the ones you have downloaded.
+   - **Find models** lists the available models. In local mode, it shows the ones you have downloaded.
 
 How to use:
-- **On automatic sites** (Gmail, WhatsApp Web and LinkedIn by default), stop typing for 2 seconds and a bubble appears with **Aplicar** (Apply) and **Ignorar** (Ignore). After applying, you can **Desfazer** (Undo).
+- **On automatic sites** (Gmail, WhatsApp Web and LinkedIn by default), stop typing for 2 seconds and a bubble appears with **Apply** and **Ignore**. After applying, you can **Undo**.
 - **On any site**, select the text and right-click > **Fixa**, or press **Ctrl + Shift + Space**.
-- **Pause on a site:** click the macaw in the Chrome toolbar > **Pausar aqui** (Pause here).
+- **Pause on a site:** click the macaw in the Chrome toolbar > **Pause here**.
 - **Turn it on for a site in one click:** on any site, click the macaw > **✨ Correct automatically here**. It works right away in the open tab.
 - **Mouse button:** in the **Shortcuts** tab, Fixa shows which mouse software you have (Logi Options+, G HUB, Redragon) and opens it in one click.
 - **Updated Fixa?** On Windows it restarts by itself; in Chrome, click ↻ at chrome://extensions.
@@ -87,20 +89,20 @@ How to use:
 - **Weekly summary:** in the **History** tab, the kinds of mistakes you make most (counts only, never the text).
 
 - **Tone per site:** formal on Outlook and LinkedIn, casual on WhatsApp. Change it in the **Sites** tab of the options.
-- **Protected words:** names, acronyms and terms the AI never changes (**Palavras** tab).
+- **Protected words:** names, acronyms and terms the AI never changes (**Words** tab).
 - **Translate:** from the right-click menu and the Windows menu (Ctrl + Alt + J › 5), between your language and the one you choose.
 - **History:** the last 10 corrections made in Chrome, to get the original text back. Stored only on your computer, and it can be turned off.
 - **Find AI on your computer:** in the options, finds a running Ollama or LM Studio and the models you have downloaded.
-- **Languages:** the interface is in Portuguese or English (it follows Chrome and Windows, or pick one in the options). Translation goes from your language to another one you choose, out of 18. Corrections always keep the text's language.
+- **Languages:** the interface is in English, Portuguese, Spanish, German or French (it follows Chrome and Windows, or pick one in the options). Translation goes from your language to another one you choose, out of 18. Corrections always keep the text's language.
 - **Sensitive data:** texts in which a CPF, card number, IBAN or US Social Security Number is detected are blocked. No detector is perfect, so check before sending confidential text. The block list covers banks and government sites in Brazil and abroad.
 
 Your writing style and protected words stay the same in Chrome and Windows (through the bridge). The AI, model and key are separate: you can even use a different AI in each.
 
 ## Common problems
-- **"Não encontrei o Ollama" (Ollama not found):** start Ollama (icon near the clock).
+- **"Couldn't find Ollama":** start Ollama (icon near the clock).
 - **Ollama rejects the extension (error 403):** quit Ollama, create the environment variable `OLLAMA_ORIGINS` with the value `chrome-extension://*` and start it again.
 - **Local model too slow:** pick a smaller model, such as `gemma3:4b` or `llama3.2:3b`.
-- **"Limite atingido" (Limit reached):** on free Gemini, the quota resets daily. On paid providers, check your account credit.
+- **"Limit reached":** on free Gemini, the quota resets daily. On paid providers, check your account credit.
 - **Gemini:** if the chosen model is busy or out of quota, Fixa falls back to `gemini-3.5-flash-lite` and `gemini-flash-latest`.
 
 ## Changing the code

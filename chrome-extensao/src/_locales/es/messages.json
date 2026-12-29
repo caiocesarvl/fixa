@@ -1,0 +1,8 @@
+{
+  "descricao": {
+    "message": "Corrige y reescribe textos con la IA que elijas (Gemini, Claude, OpenAI, Mistral o local). Bloqueada en bancos y sitios sensibles."
+  },
+  "comando": {
+    "message": "Corregir el texto seleccionado o el campo actual"
+  }
+}

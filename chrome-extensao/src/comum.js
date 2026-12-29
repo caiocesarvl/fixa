@@ -178,7 +178,7 @@ const chaveDe = (id) => (id === "gemini" ? "chave" : `chave_${id}`); // Gemini u
 export async function lerConfig() {
   const c = await chrome.storage.local.get(["modelo", "limiteDiario", "sitesAutomaticos", "sitesBloqueados", "estilo", "provedor", "provedores",
     "palavrasProtegidas", "tomPorSite", "guardarHistorico", "compartilhadoEm", "idiomaInterface", "meuIdioma", "traduzirPara", "reservaLocal"]);
-  // idiomaInterface: "auto", "pt" ou "en". meuIdioma e traduzirPara vazios = padrão pelo idioma do sistema.
+  // idiomaInterface: "auto", "pt", "en", "es", "de" ou "fr". meuIdioma e traduzirPara vazios = padrão pelo idioma do sistema.
   return { ...PADRAO, provedor: "gemini", provedores: {}, compartilhadoEm: 0, idiomaInterface: "auto", meuIdioma: "", traduzirPara: "", ...c };
 }
 

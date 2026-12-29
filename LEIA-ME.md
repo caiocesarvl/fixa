@@ -1,6 +1,10 @@
 # Fixa
 
+[English](README.md) · **Português** · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+
 **[Baixar o Fixa.zip](https://github.com/caiocesarvl/fixa/releases/latest)** · [Site e comparação com outros corretores](https://caiocesarvl.github.io/fixa/)
+
+![Exemplo da Fixa corrigindo um texto no Chrome](https://caiocesarvl.github.io/fixa/exemplo-pt.gif)
 
 Corrige e reescreve textos com a IA que você escolher: **Gemini** (tem faixa grátis), **Claude**, **OpenAI**, **Mistral** ou um **modelo local** no seu computador (Ollama ou LM Studio). Os textos vão direto do seu computador para o provedor escolhido; não existe nenhum servidor da Fixa no meio.
 
@@ -21,7 +25,7 @@ São duas peças:
 
 Em qualquer provedor:
 - Bancos, governo, senhas e saúde ficam **bloqueados**.
-- Textos com **CPF ou número de cartão não são enviados**.
+- Textos em que a Fixa detecta **CPF ou número de cartão** são **bloqueados** antes do envio.
 
 ### Onde pegar a chave
 - **Gemini:** aistudio.google.com > **Get API key**. Não ative o faturamento, para ficar na faixa grátis. A cota renova todo dia.
@@ -79,7 +83,7 @@ Para usar:
 - **Traduzir:** no botão direito e no menu do Windows (Ctrl + Alt + J › 5), entre o seu idioma e o que você escolher.
 - **Histórico:** as últimas 10 correções do Chrome, para recuperar o texto original. Fica só no seu computador e pode ser desligado.
 - **Procurar IA no seu computador:** nas opções, acha o Ollama ou o LM Studio aberto e os modelos baixados.
-- **Idiomas:** a interface fica em português ou inglês (segue o Chrome e o Windows, ou escolha nas opções). A tradução vai do seu idioma para outro que você escolher, entre 18. A correção sempre mantém o idioma do texto.
+- **Idiomas:** a interface fica em português, inglês, espanhol, alemão ou francês (segue o Chrome e o Windows, ou escolha nas opções). A tradução vai do seu idioma para outro que você escolher, entre 18. A correção sempre mantém o idioma do texto.
 - **Dados sensíveis:** textos em que a Fixa detecta CPF, número de cartão, IBAN ou Social Security Number (EUA) são bloqueados. Nenhum detector é perfeito: confira antes de enviar algo sigiloso. A lista de bloqueio inclui bancos e governos do Brasil e de fora.
 
 O seu jeito de escrever e as palavras protegidas ficam iguais no Chrome e no Windows (pela ponte). A IA, o modelo e a chave são separados: dá até para usar uma IA em cada um.

@@ -39,6 +39,7 @@ conf(/assume German/.test(montarPedido("oi", "corrigir", { meuIdioma: "de" })), 
 const i18n = await import("./src/i18n.js");
 conf(i18n.idiomasDeTraducao({ meuIdioma: "en" }).para === "es" && i18n.idiomasDeTraducao({ meuIdioma: "pt-BR", traduzirPara: "pt-BR" }).para === "en", "Idiomas: padrões e par repetido");
 conf(i18n.idiomaDoSistema("pt-PT") === "pt-PT" && i18n.idiomaDoSistema("pt-BR") === "pt-BR" && i18n.idiomaDoSistema("fr-CA") === "fr" && i18n.idiomaDoSistema("xx") === "en", "Idioma do sistema");
+for (const [l, certo] of [["es", "x.com añadido ✓"], ["de", "x.com hinzugefügt ✓"], ["fr", "x.com ajouté ✓"]]) { i18n.definirIdioma(l); conf(i18n.t("{h} adicionado ✓", { h: "x.com" }) === certo && i18n.idiomaDe(l) === l, "Interface em " + l); }
 i18n.definirIdioma("en"); conf(i18n.t("{h} adicionado ✓", { h: "x.com" }) === "x.com added ✓" && i18n.t("texto sem tradução") === "texto sem tradução", "Interface em inglês");
 i18n.definirIdioma("pt");
 conf(tomDoSite("mail.empresa.com.br", { "empresa.com.br": "formal" }) === "formal" && tomDoSite("x.com", { "web.whatsapp.com": "informal" }) === "", "Tom por site: domínio e subdomínio");

@@ -1,0 +1,8 @@
+{
+  "descricao": {
+    "message": "Korrigiert Texte mit der KI deiner Wahl (Gemini, Claude, OpenAI, Mistral oder lokal). Auf Banken und sensiblen Seiten blockiert."
+  },
+  "comando": {
+    "message": "Markierten Text oder aktuelles Feld korrigieren"
+  }
+}

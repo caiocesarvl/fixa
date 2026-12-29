@@ -1,0 +1,8 @@
+{
+  "descricao": {
+    "message": "Corrige et reformule vos textes avec l'IA de votre choix (Gemini, Claude, OpenAI, Mistral ou locale). Bloqué sur les banques."
+  },
+  "comando": {
+    "message": "Corriger le texte sélectionné ou le champ actuel"
+  }
+}
