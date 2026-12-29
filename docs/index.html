@@ -34,9 +34,12 @@
   .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .item{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px}
   .item .ic{font-size:26px} .item h3{margin:6px 0 4px;font-size:17px} .item p{margin:0;color:var(--suave);font-size:15px}
-  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .passos li{counter-increment:p;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px 16px 16px 60px;position:relative}
-  .passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:700}
+  .guia{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:20px}
+  .guia li{counter-increment:p;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:24px 24px 24px 28px}
+  .guia h3{margin:0 0 10px;font-size:21px;line-height:1.3} .guia h3::before{content:counter(p);display:inline-grid;place-items:center;width:32px;height:32px;margin-right:12px;border-radius:50%;background:var(--azul);color:#fff;font-size:16px}
+  .guia .ia{display:inline-block;font-weight:700;font-size:13px;color:#fff;border-radius:99px;padding:3px 12px;margin:4px 0 6px;background:#2463d6} .guia .ia.o{background:#1c8a4b} .guia code{overflow-wrap:anywhere}
+  .guia p{margin:0 0 10px} .guia .dica{color:var(--suave);font-size:14.5px;margin:0} .guia img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--borda)}
+  @media (max-width:860px){.guia li{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}}
   code{background:var(--borda);padding:1px 6px;border-radius:6px;font-size:.92em}
   .provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .provs span{border:1px solid var(--borda);background:var(--cartao);border-radius:999px;padding:4px 12px;font-size:14px}
   .motivos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 32px}
@@ -62,7 +65,7 @@
   details{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:10px} summary{cursor:pointer;font-weight:600}
   details p{margin:8px 0 0;color:var(--suave)}
   footer{padding:32px 20px 48px;color:var(--suave);font-size:14px;text-align:center}
-  @media (max-width:760px){.topo{grid-template-columns:1fr}.grade{grid-template-columns:1fr}.passos{grid-template-columns:1fr}}
+  @media (max-width:760px){.topo{grid-template-columns:1fr}.grade{grid-template-columns:1fr}}
   [data-en]{display:none} html:not([lang|=pt]) [data-pt]{display:none} html:not([lang|=pt]) [data-en]{display:revert}
 </style>
 </head>
@@ -89,7 +92,7 @@
       <p class="nota" data-en>Windows 10/11 and Google Chrome. Open source (MIT). No account, no server of ours.</p>
     </div>
     <figure class="demo">
-      <img id="exemplo" src="exemplo-pt.gif" width="720" height="340" alt="Fixa: exemplo de correção no Chrome">
+      <img id="exemplo" data-gif="exemplo" src="exemplo-pt.gif" width="720" height="340" alt="Fixa: exemplo de correção no Chrome">
       <figcaption data-pt>Exemplo no Chrome, com texto inventado.</figcaption><figcaption data-en>Example in Chrome, with made-up text.</figcaption>
     </figure>
   </div>
@@ -116,7 +119,7 @@
       <p class="sub" data-en>Select the text and press <b>Ctrl + Alt + K</b>. Fixa replaces it right there, and you can undo.</p>
     </div>
     <figure class="demo">
-      <img id="exemplo-win" src="windows-pt.gif" width="720" height="340" loading="lazy" alt="Fixa: Ctrl + Alt + K">
+      <img id="exemplo-win" data-gif="windows" src="windows-pt.gif" width="720" height="340" loading="lazy" alt="Fixa: Ctrl + Alt + K">
       <figcaption data-pt>Demonstração, com texto inventado.</figcaption><figcaption data-en>Demonstration, with made-up text.</figcaption>
     </figure>
   </section>
@@ -188,18 +191,48 @@
 
   <section id="instalar">
     <h2 data-pt>Como instalar</h2><h2 data-en>How to install</h2>
-    <p class="sub" data-pt>Uns 5 minutos. Ainda não está na Chrome Web Store, então a extensão é carregada pela pasta.</p>
-    <p class="sub" data-en>About 5 minutes. It's not on the Chrome Web Store yet, so the extension is loaded from a folder.</p>
-    <ol class="passos">
-      <li data-pt><a href="https://github.com/caiocesarvl/fixa/releases/latest/download/Fixa.zip">Baixe o Fixa.zip</a> e extraia numa pasta fixa, por exemplo <code>Documentos\Fixa</code>.</li>
-      <li data-en><a href="https://github.com/caiocesarvl/fixa/releases/latest/download/Fixa.zip">Download Fixa.zip</a> and extract it to a permanent folder, e.g. <code>Documents\Fixa</code>.</li>
-      <li data-pt>Clique duas vezes em <code>Instalar-Install.cmd</code>. Se o Windows avisar que não conhece o arquivo, clique em <b>Mais informações</b> › <b>Executar assim mesmo</b>. A arara aparece perto do relógio e abre a janela para escolher a IA e colar a chave.</li>
-      <li data-en>Double-click <code>Instalar-Install.cmd</code>. If Windows says it doesn't recognize the file, click <b>More info</b> › <b>Run anyway</b>. The macaw shows up near the clock and a window opens to choose the AI and paste the key.</li>
-      <li data-pt>No Chrome, abra <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b>, clique em <b>Carregar sem compactação</b> e escolha a pasta <code>chrome-extensao\dist</code>.</li>
-      <li data-en>In Chrome, open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the <code>chrome-extensao\dist</code> folder.</li>
-      <li data-pt>Pronto: selecione um texto e aperte <b>Ctrl + Alt + K</b>.</li>
-      <li data-en>Done: select some text and press <b>Ctrl + Alt + K</b>.</li>
+    <p class="sub" data-pt>Uns 10 minutos, uma vez só. As etapas 1 a 3 são para o Windows; a 4 e a 5, para o Chrome. Com o Ollama, some o download do modelo.</p><p class="sub" data-en>About 10 minutes, once. You do steps 1 to 3 for Windows, and 4 and 5 for Chrome. With Ollama, add the model download.</p>
+    <ol class="guia">
+      <li>
+        <div><h3 data-pt>Prepare a IA: Gemini ou Ollama</h3><h3 data-en>Get the AI ready: Gemini or Ollama</h3>
+          <span class="ia g">Gemini</span><p data-pt>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com a sua conta Google. Se já houver uma chave, é só copiar. Se não, clique em <b>Criar chave de API</b> e copie a nova.</p><p data-en>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account. If a key is already there, just copy it. If not, click <b>Create API key</b> and copy the new one.</p>
+          <span class="ia o">Ollama</span><p data-pt>Grátis, e o texto não sai do computador (16 GB de RAM ajudam). Instale por <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>, abra o PowerShell e rode <code>ollama pull gemma3:4b</code> (cerca de 3,4 GB). Para usar também no Chrome, rode <code>setx OLLAMA_ORIGINS "chrome-extension://*"</code>, feche o Ollama e abra de novo.</p><p data-en>Free, and the text never leaves your computer (16 GB of RAM helps). Install it from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>, open PowerShell and run <code>ollama pull gemma3:4b</code> (about 3.4 GB). To use it in Chrome too, run <code>setx OLLAMA_ORIGINS "chrome-extension://*"</code>, then quit Ollama and open it again.</p>
+          <p class="dica" data-pt>Escolha só um dos dois. A chave do Gemini é como uma senha: não mostre a ninguém e, para ficar na faixa grátis, não ative o faturamento.</p><p class="dica" data-en>Pick just one. The Gemini key is like a password: don't share it, and don't set up billing if you want to stay on the free tier.</p>
+        </div>
+        <img data-gif="passo1" src="passo1-pt.gif" width="760" height="400" loading="lazy" alt="">
+      </li>
+      <li>
+        <div><h3 data-pt>Instale no PC</h3><h3 data-en>Install it on your PC</h3>
+          <p data-pt><a href="https://github.com/caiocesarvl/fixa/releases/latest/download/Fixa.zip">Baixe o Fixa.zip</a>, extraia numa pasta fixa (por exemplo, <code>Documentos\Fixa</code>) e clique duas vezes em <code>Instalar-Install.cmd</code>.</p><p data-en><a href="https://github.com/caiocesarvl/fixa/releases/latest/download/Fixa.zip">Download Fixa.zip</a>, extract it to a permanent folder (e.g. <code>Documents\Fixa</code>) and double-click <code>Instalar-Install.cmd</code>.</p>
+          <p class="dica" data-pt>Se o Windows avisar que não conhece o arquivo, clique em <b>Mais informações</b> › <b>Executar assim mesmo</b>. Isso acontece porque a Fixa não tem certificado pago.</p><p class="dica" data-en>If Windows says it doesn't recognize the file, click <b>More info</b> › <b>Run anyway</b>. This happens because Fixa has no paid certificate.</p>
+        </div>
+        <img data-gif="passo2" src="passo2-pt.gif" width="760" height="400" loading="lazy" alt="">
+      </li>
+      <li>
+        <div><h3 data-pt>Escolha a IA no Windows</h3><h3 data-en>Choose the AI on Windows</h3>
+          <span class="ia g">Gemini</span><p data-pt>A janela de configuração abre sozinha. Cole a chave e clique em <b>Salvar</b>.</p><p data-en>The settings window opens by itself. Paste the key and click <b>Save</b>.</p>
+          <span class="ia o">Ollama</span><p data-pt>Na mesma janela, escolha <b>Ollama (no seu computador)</b> e clique em <b>Salvar</b>. Não precisa de chave.</p><p data-en>In the same window, choose <b>Ollama (on your computer)</b> and click <b>Save</b>. No key needed.</p>
+          <p class="dica" data-pt>Depois, selecione um texto em qualquer programa e aperte <b>Ctrl + Alt + K</b>. A janela não abriu? Use <b>Fixa - configurar</b> no menu Iniciar.</p><p class="dica" data-en>Then select text in any program and press <b>Ctrl + Alt + K</b>. Window didn't open? Use <b>Fixa - configurar</b> in the Start menu.</p>
+        </div>
+        <img data-gif="passo3" src="passo3-pt.gif" width="760" height="400" loading="lazy" alt="">
+      </li>
+      <li>
+        <div><h3 data-pt>Coloque no Chrome</h3><h3 data-en>Add it to Chrome</h3>
+          <p data-pt>Abra <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b>, clique em <b>Carregar sem compactação</b> e escolha a pasta <code>chrome-extensao\dist</code>, dentro da pasta da Fixa.</p><p data-en>Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the <code>chrome-extensao\dist</code> folder, inside the Fixa folder.</p>
+          <p class="dica" data-pt>O instalador deixa o caminho da pasta copiado no fim. Se você copiou outra coisa depois, escolha a pasta na mão.</p><p class="dica" data-en>The installer copies the folder path at the end. If you copied something else since, pick the folder by hand.</p>
+        </div>
+        <img data-gif="passo4" src="passo4-pt.gif" width="760" height="400" loading="lazy" alt="">
+      </li>
+      <li>
+        <div><h3 data-pt>Escolha a IA no Chrome</h3><h3 data-en>Choose the AI in Chrome</h3>
+          <span class="ia g">Gemini</span><p data-pt>Clique na arara na barra do Chrome › <b>Abrir opções</b>. Cole a chave e clique em <b>Testar conexão</b>. Apareceu <b>Funcionou ✓</b>, está pronto.</p><p data-en>Click the macaw in the Chrome toolbar › <b>Open options</b>. Paste the key and click <b>Test connection</b>. When <b>It works ✓</b> shows up, you're done.</p>
+          <span class="ia o">Ollama</span><p data-pt>Na mesma tela, escolha <b>Ollama (no seu computador)</b> e clique em <b>Testar conexão</b>. O Chrome pode pedir permissão para acessar o seu computador: permita.</p><p data-en>On the same screen, choose <b>Ollama (on your computer)</b> and click <b>Test connection</b>. Chrome may ask for permission to reach your computer: allow it.</p>
+          <p class="dica" data-pt>Não vê a arara? Clique na peça de quebra-cabeça na barra e fixe a Fixa.</p><p class="dica" data-en>Can't see the macaw? Click the puzzle piece in the toolbar and pin Fixa.</p>
+        </div>
+        <img data-gif="passo5" src="passo5-pt.gif" width="760" height="400" loading="lazy" alt="">
+      </li>
     </ol>
+    <p class="nota" data-pt>Demonstrações com chave inventada. As telas do Google e do Chrome estão simplificadas e podem mudar.</p><p class="nota" data-en>Demonstrations with a made-up key. Google's and Chrome's screens are simplified and may change.</p>
   </section>
 
   <section>

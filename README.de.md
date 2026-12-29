@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](LEIA-ME.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md)
 
-**[Fixa.zip herunterladen](https://github.com/caiocesarvl/fixa/releases/latest)** · [Website und Vergleich mit anderen Korrekturhilfen](https://caiocesarvl.github.io/fixa/?lang=de)
+**[Fixa.zip herunterladen](https://github.com/caiocesarvl/fixa/releases/latest)** · [Website und Vergleich mit anderen Korrekturhilfen](https://caiocesarvl.github.io/fixa/?lang=de) · [Schritt-für-Schritt-Anleitung mit GIFs (Gemini und Ollama)](https://caiocesarvl.github.io/fixa/?lang=de#instalar)
 
 ![Beispiel: Fixa korrigiert einen Text in Chrome](https://caiocesarvl.github.io/fixa/exemplo-de.gif)
 
