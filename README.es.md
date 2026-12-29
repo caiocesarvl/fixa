@@ -6,6 +6,8 @@
 
 ![Ejemplo de Fixa corrigiendo un texto en Chrome](https://caiocesarvl.github.io/fixa/exemplo-es.gif)
 
+![Windows: Ctrl + Alt + K](https://caiocesarvl.github.io/fixa/windows-es.gif)
+
 Corrige y reescribe textos con la IA que elijas: **Gemini** (tiene nivel gratuito), **Claude**, **OpenAI**, **Mistral** o un **modelo local** en tu ordenador (Ollama o LM Studio). El texto va directo de tu ordenador al proveedor elegido; no hay ningún servidor de Fixa en medio.
 
 Son dos partes:

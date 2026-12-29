@@ -6,6 +6,8 @@
 
 ![Example of Fixa correcting text in Chrome](https://caiocesarvl.github.io/fixa/exemplo-en.gif)
 
+![Windows: Ctrl + Alt + K](https://caiocesarvl.github.io/fixa/windows-en.gif)
+
 Proofreads and rewrites text with the AI you choose: **Gemini** (has a free tier), **Claude**, **OpenAI**, **Mistral** or a **local model** on your own computer (Ollama or LM Studio). Text goes straight from your computer to the provider you picked; there is no Fixa server in between.
 
 The interface is available in English, Portuguese, Spanish, German and French. Corrections keep the text's own language.

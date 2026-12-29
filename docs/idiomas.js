@@ -37,48 +37,6 @@ const TEXTOS = {
   "Any OpenAI-compatible": ["Cualquiera compatible con OpenAI", "Alle OpenAI-kompatiblen", "Tout service compatible OpenAI"],
   "An honest comparison": ["Una comparación sincera", "Ein ehrlicher Vergleich", "Une comparaison honnête"],
   "Fixa isn't better at everything. It wins on price, privacy and choice of AI; it loses on polish, installation and explaining mistakes.": ["Fixa no es mejor en todo. Gana en precio, privacidad y elección de la IA; pierde en acabado, instalación y explicación de los errores.", "Fixa ist nicht in allem besser. Es gewinnt bei Preis, Datenschutz und KI-Auswahl und verliert bei Feinschliff, Installation und Fehlererklärungen.", "Fixa n'est pas meilleur en tout. Il gagne sur le prix, la confidentialité et le choix de l'IA ; il perd sur la finition, l'installation et l'explication des fautes."],
-  "Chrome \"Help me write\"": ["\"Ayúdame a escribir\" de Chrome", "Chrome \"Formulierungshilfe\"", "\"Aidez-moi à écrire\" de Chrome"],
-  "Price": ["Precio", "Preis", "Prix"],
-  "✅ Free. You only pay for the AI, if you pick a paid one": ["✅ Gratis. Solo pagas la IA, si eliges una de pago", "✅ Kostenlos. Du zahlst nur die KI, falls du eine kostenpflichtige wählst", "✅ Gratuit. Vous ne payez que l'IA, si vous en choisissez une payante"],
-  "⚠️ Limited free plan. Pro: US$12/mo billed yearly or US$30 monthly": ["⚠️ Plan gratuito limitado. Pro: 12 USD/mes con pago anual o 30 USD mensual", "⚠️ Begrenzter Gratisplan. Pro: 12 US$/Monat bei Jahreszahlung oder 30 US$ monatlich", "⚠️ Offre gratuite limitée. Pro : 12 $ US/mois en annuel ou 30 $ US au mois"],
-  "⚠️ Limited free plan (paraphrase up to 125 words). Premium: US$99.95/yr or US$19.95/mo": ["⚠️ Plan gratuito limitado (paráfrasis de hasta 125 palabras). Premium: 99,95 USD/año o 19,95 USD/mes", "⚠️ Begrenzter Gratisplan (Umschreiben bis 125 Wörter). Premium: 99,95 US$/Jahr oder 19,95 US$/Monat", "⚠️ Offre gratuite limitée (reformulation jusqu'à 125 mots). Premium : 99,95 $ US/an ou 19,95 $ US/mois"],
-  "⚠️ Browser extension is Premium-only (since 2026). Price varies by region": ["⚠️ Extensión del navegador solo en Premium (desde 2026). El precio varía según la región", "⚠️ Browser-Erweiterung nur mit Premium (seit 2026). Preis je nach Region", "⚠️ Extension de navigateur réservée au Premium (depuis 2026). Prix selon la région"],
-  "✅ Free": ["✅ Gratis", "✅ Kostenlos", "✅ Gratuit"],
-  "Portuguese": ["Portugués", "Portugiesisch", "Portugais"],
-  "✅ Good (depends on the AI)": ["✅ Bueno (depende de la IA)", "✅ Gut (hängt von der KI ab)", "✅ Bon (dépend de l'IA)"],
-  "⚠️ Yes, on paid plans": ["⚠️ Sí, en los planes de pago", "⚠️ Ja, in Bezahlplänen", "⚠️ Oui, avec les offres payantes"],
-  "✅ Yes": ["✅ Sí", "✅ Ja", "✅ Oui"],
-  "❔ Not confirmed": ["❔ No confirmado", "❔ Nicht bestätigt", "❔ Non confirmé"],
-  "Where your text goes": ["Adónde va tu texto", "Wohin dein Text geht", "Où va votre texte"],
-  "✅ Straight to the AI you chose, no server in between. With a local AI, it never leaves your PC": ["✅ Directo a la IA que elegiste, sin servidor intermedio. Con una IA local, no sale del PC", "✅ Direkt an die KI deiner Wahl, ohne Server dazwischen. Mit lokaler KI verlässt er den PC nicht", "✅ Directement vers l'IA choisie, sans serveur intermédiaire. Avec une IA locale, il ne quitte pas le PC"],
-  "⚠️ Grammarly's servers": ["⚠️ Servidores de Grammarly", "⚠️ Server von Grammarly", "⚠️ Serveurs de Grammarly"],
-  "⚠️ QuillBot's servers": ["⚠️ Servidores de QuillBot", "⚠️ Server von QuillBot", "⚠️ Serveurs de QuillBot"],
-  "⚠️ LanguageTool's servers (or a self-hosted one, if you can set it up)": ["⚠️ Servidores de LanguageTool (o uno propio, si sabes instalarlo)", "⚠️ Server von LanguageTool (oder ein eigener, wenn du ihn einrichten kannst)", "⚠️ Serveurs de LanguageTool (ou le vôtre, si vous savez l'installer)"],
-  "⚠️ Google's servers": ["⚠️ Servidores de Google", "⚠️ Server von Google", "⚠️ Serveurs de Google"],
-  "Choose the AI or run it locally": ["Elegir la IA o usarla en local", "KI wählen oder lokal nutzen", "Choisir l'IA ou l'utiliser en local"],
-  "❌ Gemini only": ["❌ Solo Gemini", "❌ Nur Gemini", "❌ Gemini uniquement"],
-  "Outside the browser": ["Fuera del navegador", "Außerhalb des Browsers", "Hors du navigateur"],
-  "✅ Any Windows program, by shortcut": ["✅ Cualquier programa de Windows, con un atajo", "✅ Jedes Windows-Programm, per Tastenkürzel", "✅ Tous les programmes Windows, par raccourci"],
-  "✅ Windows and Mac app": ["✅ App para Windows y Mac", "✅ App für Windows und Mac", "✅ Application Windows et Mac"],
-  "Underlines mistakes as you type": ["Subraya errores mientras escribes", "Unterstreicht Fehler beim Tippen", "Souligne les fautes pendant la frappe"],
-  "❌ Suggests after a pause, only on chosen sites": ["❌ Sugiere tras una pausa, solo en los sitios elegidos", "❌ Schlägt nach einer Pause vor, nur auf gewählten Websites", "❌ Suggère après une pause, seulement sur les sites choisis"],
-  "Explains each mistake": ["Explica cada error", "Erklärt jeden Fehler", "Explique chaque faute"],
-  "❌ Returns the corrected text, no explanation": ["❌ Devuelve el texto corregido, sin explicar", "❌ Liefert den korrigierten Text ohne Erklärung", "❌ Renvoie le texte corrigé, sans explication"],
-  "Follows your style, protects names": ["Sigue tu estilo y protege nombres", "Folgt deinem Stil, schützt Namen", "Suit votre style, protège les noms"],
-  "✅ Style, protected words and tone per site": ["✅ Estilo, palabras protegidas y tono por sitio", "✅ Stil, geschützte Wörter und Ton pro Website", "✅ Style, mots protégés et ton par site"],
-  "⚠️ Style guide on paid plans": ["⚠️ Guía de estilo en los planes de pago", "⚠️ Styleguide in Bezahlplänen", "⚠️ Guide de style avec les offres payantes"],
-  "⚠️ Custom dictionary": ["⚠️ Diccionario propio", "⚠️ Eigenes Wörterbuch", "⚠️ Dictionnaire personnel"],
-  "Install and updates": ["Instalación y actualizaciones", "Installation und Updates", "Installation et mises à jour"],
-  "❌ Manual (developer mode and PowerShell). Manual updates in Chrome": ["❌ Manual (modo de desarrollador y PowerShell). En Chrome se actualiza a mano", "❌ Manuell (Entwicklermodus und PowerShell). Updates in Chrome von Hand", "❌ Manuelle (mode développeur et PowerShell). Mises à jour manuelles dans Chrome"],
-  "✅ One click, auto-updates": ["✅ Un clic, se actualiza sola", "✅ Ein Klick, automatische Updates", "✅ Un clic, mises à jour automatiques"],
-  "✅ One click": ["✅ Un clic", "✅ Ein Klick", "✅ Un clic"],
-  "✅ Built into Chrome": ["✅ Ya viene en Chrome", "✅ In Chrome eingebaut", "✅ Intégré à Chrome"],
-  "Mac and mobile": ["Mac y móvil", "Mac und Handy", "Mac et mobile"],
-  "❌ Windows + Chrome only": ["❌ Solo Windows + Chrome", "❌ Nur Windows + Chrome", "❌ Windows + Chrome uniquement"],
-  "⚠️ Chrome only": ["⚠️ Solo en Chrome", "⚠️ Nur in Chrome", "⚠️ Chrome uniquement"],
-  "Support": ["Soporte", "Support", "Assistance"],
-  "❌ Personal project, no support": ["❌ Proyecto personal, sin soporte", "❌ Privates Projekt, kein Support", "❌ Projet personnel, sans assistance"],
-  "✅ Company": ["✅ Empresa", "✅ Unternehmen", "✅ Entreprise"],
   "<b>Bottom line:</b> if you want the most complete, polished checker and don't mind paying, Grammarly, LanguageTool and QuillBot are better. Fixa is for people who want free, private, their own choice of AI and any Windows program. Prices checked in December 2026; prices and features may change. Found a mistake? <a href=\"https://github.com/caiocesarvl/fixa/issues\">Tell us</a>.": ["<b>En resumen:</b> si quieres el corrector más completo y pulido y no te importa pagar, Grammarly, LanguageTool y QuillBot son mejores. Fixa es para quien quiere algo gratis, privado, con la IA que elija y en cualquier programa de Windows. Precios consultados en diciembre de 2026; precios y funciones pueden cambiar. ¿Encontraste un error? <a href=\"https://github.com/caiocesarvl/fixa/issues\">Avísanos</a>.", "<b>Fazit:</b> Wenn du die vollständigste, ausgereifteste Lösung willst und gern dafür zahlst, sind Grammarly, LanguageTool und QuillBot besser. Fixa ist für alle, die es kostenlos, privat, mit freier KI-Wahl und in jedem Windows-Programm möchten. Preise geprüft im Dezember 2026; Preise und Funktionen können sich ändern. Fehler gefunden? <a href=\"https://github.com/caiocesarvl/fixa/issues\">Sag uns Bescheid</a>.", "<b>En résumé :</b> si vous voulez le correcteur le plus complet et le plus abouti et que payer ne vous gêne pas, Grammarly, LanguageTool et QuillBot sont meilleurs. Fixa s'adresse à ceux qui veulent du gratuit, du privé, l'IA de leur choix et tous les programmes Windows. Prix vérifiés en décembre 2026 ; prix et fonctions peuvent changer. Une erreur ? <a href=\"https://github.com/caiocesarvl/fixa/issues\">Dites-le-nous</a>."],
   "How to install": ["Cómo instalar", "Installation", "Comment installer"],
   "About 5 minutes. It's not on the Chrome Web Store yet, so the extension is loaded from a folder.": ["Unos 5 minutos. Todavía no está en la Chrome Web Store, así que la extensión se carga desde una carpeta.", "Etwa 5 Minuten. Fixa ist noch nicht im Chrome Web Store, daher wird die Erweiterung aus einem Ordner geladen.", "Environ 5 minutes. Fixa n'est pas encore sur le Chrome Web Store, l'extension se charge donc depuis un dossier."],
@@ -99,6 +57,42 @@ const TEXTOS = {
   "Fixa is an independent project, not affiliated with Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot or LanguageTool. Names and trademarks belong to their owners.": ["Fixa es un proyecto independiente, sin relación con Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot ni LanguageTool. Los nombres y marcas pertenecen a sus dueños.", "Fixa ist ein unabhängiges Projekt ohne Verbindung zu Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot oder LanguageTool. Namen und Marken gehören ihren Inhabern.", "Fixa est un projet indépendant, sans lien avec Google, Anthropic, OpenAI, Mistral, Grammarly, QuillBot ou LanguageTool. Les noms et marques appartiennent à leurs propriétaires."],
   "Fixa · open source, MIT license · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>": ["Fixa · código abierto, licencia MIT · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>", "Fixa · Open Source, MIT-Lizenz · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>", "Fixa · open source, licence MIT · <a href=\"https://github.com/caiocesarvl/fixa\">GitHub</a>"],
   "Example in Chrome, with made-up text.": ["Ejemplo en Chrome, con texto inventado.", "Beispiel in Chrome, mit erfundenem Text.", "Exemple dans Chrome, avec un texte inventé."],
+  "On Windows, in any program": ["En Windows, en cualquier programa", "In Windows, in jedem Programm", "Sous Windows, dans tous les programmes"],
+  "Select the text and press <b>Ctrl + Alt + K</b>. Fixa replaces it right there, and you can undo.": ["Selecciona el texto y pulsa <b>Ctrl + Alt + K</b>. Fixa lo reemplaza ahí mismo, y puedes deshacer.", "Text markieren und <b>Strg + Alt + K</b> drücken. Fixa ersetzt ihn direkt dort, und du kannst es rückgängig machen.", "Sélectionnez le texte et appuyez sur <b>Ctrl + Alt + K</b>. Fixa le remplace sur place, et vous pouvez annuler."],
+  "Demonstration, with made-up text.": ["Demostración, con texto inventado.", "Vorführung mit erfundenem Text.", "Démonstration, avec un texte inventé."],
+  "Price": ["Precio","Preis","Prix"],
+  "Free": ["Gratis","Kostenlos","Gratuit"],
+  "paid AI is optional": ["la IA de pago es opcional","bezahlte KI ist optional","IA payante facultative"],
+  "US$12–30/mo": ["12 a 30 USD/mes","12–30 US$/Monat","12 à 30 $ US/mois"],
+  "US$99.95/yr": ["99,95 USD/año","99,95 US$/Jahr","99,95 $ US/an"],
+  "limited free plan": ["gratis limitado","begrenzt kostenlos","gratuit limité"],
+  "Paid extension": ["Extensión de pago","Erweiterung kostet","Extension payante"],
+  "Portuguese": ["Portugués","Portugiesisch","Portugais"],
+  "Paid plan": ["Plan de pago","Bezahlplan","Offre payante"],
+  "Not confirmed": ["No confirmado","Nicht bestätigt","Non confirmé"],
+  "Your text goes to": ["Tu texto va a","Dein Text geht an","Votre texte va vers"],
+  "The AI you choose": ["La IA que elijas","Die KI deiner Wahl","L'IA de votre choix"],
+  "Their servers": ["Sus servidores","Deren Server","Leurs serveurs"],
+  "Their servers or yours": ["Sus servidores o el tuyo","Deren Server oder deiner","Leurs serveurs ou le vôtre"],
+  "Choice of AI": ["Elección de la IA","Wahl der KI","Choix de l'IA"],
+  "Cloud or your PC": ["Nube o tu PC","Cloud oder dein PC","Cloud ou votre PC"],
+  "Gemini only": ["Solo Gemini","Nur Gemini","Gemini uniquement"],
+  "Works on": ["Funciona en","Läuft auf","Fonctionne sur"],
+  "Browser": ["Navegador","Browser","Navigateur"],
+  "Mobile": ["Móvil","Handy","Mobile"],
+  "Underlines as you type": ["Subraya al escribir","Unterstreicht beim Tippen","Souligne en direct"],
+  "Suggests after a pause": ["Sugiere tras una pausa","Schlägt nach Pause vor","Suggère après une pause"],
+  "Explains mistakes": ["Explica los errores","Erklärt Fehler","Explique les fautes"],
+  "Your style and names": ["Tu estilo y nombres","Dein Stil und Namen","Votre style et vos noms"],
+  "Dictionary only": ["Solo diccionario","Nur Wörterbuch","Dictionnaire seulement"],
+  "Install": ["Instalación","Installation","Installation"],
+  "Manual": ["Manual","Manuell","Manuelle"],
+  "1 click": ["1 clic","1 Klick","1 clic"],
+  "Built in": ["Ya viene en Chrome","In Chrome enthalten","Intégré à Chrome"],
+  "Support": ["Soporte","Support","Assistance"],
+  "Yes": ["Sí","Ja","Oui"],
+  "No": ["No","Nein","Non"],
+  "Chrome \"Help me write\"": ["\"Ayúdame a escribir\" de Chrome","Chrome \"Formulierungshilfe\"","\"Aidez-moi à écrire\" de Chrome"],
 };
 
 const TITULOS = {
@@ -112,13 +106,14 @@ const ORDEM = ["es", "de", "fr"];
 
 // Cada texto em inglês (na tabela, cada célula) guarda o original para poder trocar de idioma.
 const pedacos = [...document.querySelectorAll("[data-en]")]
-  .flatMap((e) => (e.classList.contains("tabela") ? [...e.querySelectorAll("th,td")] : [e]))
+  .flatMap((e) => (e.classList.contains("tabela") ? [...e.querySelectorAll("[data-t]")] : [e]))
   .map((e) => ({ e, en: e.innerHTML.trim() }));
 
 function aplicarIdioma(l) {
   document.documentElement.lang = l === "pt" ? "pt-BR" : l;
   document.title = TITULOS[l];
   document.getElementById("exemplo").src = `exemplo-${l}.gif`;
+  document.getElementById("exemplo-win").src = `windows-${l}.gif`;
   const i = ORDEM.indexOf(l);
   for (const p of pedacos) p.e.innerHTML = (i >= 0 && TEXTOS[p.en]?.[i]) || p.en;
 }
