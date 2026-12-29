@@ -3,6 +3,7 @@ chave*.dat
 config.json
 atalhos.json
 uso.json
+estatisticas.json
 revisor.log
 ponte/br.revisor.uso.json
 

@@ -35,6 +35,8 @@ conf(!/On this site/.test(montarPedido("oi", "formal", { tom: "informal" })), "P
 conf(/Translate/.test(montarPedido("oi", "traduzir", {})), "Pedido: traduzir");
 const ptr = montarPedido("oi", "traduzir", { meuIdioma: "pt-BR", traduzirPara: "es" });
 conf(/If it is in Brazilian Portuguese, translate it into Spanish; .* into Brazilian Portuguese/.test(ptr), "Traduzir: par escolhido (PT ⇄ ES)");
+const plc = montarPedido("oi", "corrigir", { local: true }), plt = montarPedido("oi", "traduzir", { meuIdioma: "pt-BR", traduzirPara: "en", local: true });
+conf(/Do not translate/.test(plc) && !/assume/.test(plc) && /written in Brazilian Portuguese becomes English/.test(plt) && !/\{(meu|para)\}/.test(plt), "Pedido para modelo local");
 conf(/assume German/.test(montarPedido("oi", "corrigir", { meuIdioma: "de" })), "Texto curto: assume o meu idioma");
 const i18n = await import("./src/i18n.js");
 conf(i18n.idiomasDeTraducao({ meuIdioma: "en" }).para === "es" && i18n.idiomasDeTraducao({ meuIdioma: "pt-BR", traduzirPara: "pt-BR" }).para === "en", "Idiomas: padrões e par repetido");

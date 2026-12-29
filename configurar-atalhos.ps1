@@ -86,7 +86,7 @@ $f.Controls.AddRange(@($lEst, $est, $dica))
 # ---------- IA que corrige ----------
 $PROV = [ordered]@{
   gemini    = @{ nome = 'Gemini (Google)';               exige = $true;  endereco = 'https://generativelanguage.googleapis.com'; modelo = 'gemini-flash-lite-latest'; ajuda = 'Faixa grátis (aistudio.google.com). Na faixa grátis o Google pode usar os textos.' }
-  ollama    = @{ nome = 'Ollama (no seu computador)';    exige = $false; endereco = 'http://localhost:11434/v1'; modelo = 'gemma3:4b'; local = $true; ajuda = 'Grátis e 100% local: o texto não sai do computador. Instale em ollama.com e rode: ollama pull gemma3:4b' }
+  ollama    = @{ nome = 'Ollama (no seu computador)';    exige = $false; endereco = 'http://localhost:11434/v1'; modelo = 'gemma4:e4b'; local = $true; ajuda = 'Grátis e 100% local: o texto não sai do computador. Instale em ollama.com e rode: ollama pull gemma4:e4b' }
   lmstudio  = @{ nome = 'LM Studio (no seu computador)'; exige = $false; endereco = 'http://localhost:1234/v1';  modelo = '';          local = $true; ajuda = 'Grátis e 100% local. Carregue um modelo no LM Studio e ligue o servidor local (aba Developer).' }
   openai    = @{ nome = 'OpenAI';                        exige = $true;  endereco = 'https://api.openai.com/v1'; modelo = 'gpt-5-mini'; ajuda = 'Pago por uso. Pela API, não usa os textos para treinar. Chave em platform.openai.com.' }
   mistral   = @{ nome = 'Mistral (Europa)';              exige = $true;  endereco = 'https://api.mistral.ai/v1'; modelo = 'mistral-small-latest'; ajuda = 'Empresa europeia. Na API paga, não usa os textos para treinar. Chave em console.mistral.ai.' }

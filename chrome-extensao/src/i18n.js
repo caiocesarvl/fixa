@@ -116,14 +116,14 @@ const EN = {
   "Limite de correções automáticas por dia": "Daily limit of automatic corrections",
   "Protege a cota grátis (Gemini) ou o seu gasto (provedores pagos).": "Protects the free quota (Gemini) or your spending (paid providers).",
   "Não vale para modelos locais (Ollama, LM Studio): lá não há cota nem custo.": "Doesn't apply to local models (Ollama, LM Studio): there's no quota or cost.",
-  "nome do modelo": "model name", "ex.: gemma3:4b": "e.g. gemma3:4b",
+  "nome do modelo": "model name", "ex.: gemma4:e4b": "e.g. gemma4:e4b",
   // provedores
   "Ollama (no seu computador)": "Ollama (on your computer)", "LM Studio (no seu computador)": "LM Studio (on your computer)",
   "Mistral (Europa)": "Mistral (Europe)", "Outro compatível com OpenAI": "Other OpenAI-compatible",
   "Tem faixa grátis: crie a chave em aistudio.google.com.\n⚠️ Atenção: na faixa grátis, o Google pode usar os textos para melhorar os modelos.":
     "Free tier available: create a key at aistudio.google.com.\n⚠️ Note: on the free tier, Google may use your texts to improve its models.",
-  "Grátis e 100% local: o texto não sai do computador. Instale o Ollama (ollama.com) e baixe um modelo, ex.: ollama pull gemma3:4b":
-    "Free and 100% local: the text never leaves your computer. Install Ollama (ollama.com) and download a model, e.g.: ollama pull gemma3:4b",
+  "Grátis e 100% local: o texto não sai do computador. Instale o Ollama (ollama.com) e baixe um modelo, ex.: ollama pull gemma4:e4b":
+    "Free and 100% local: the text never leaves your computer. Install Ollama (ollama.com) and download a model, e.g.: ollama pull gemma4:e4b",
   "Grátis e 100% local. No LM Studio (lmstudio.ai), carregue um modelo e ligue o servidor local (aba Developer). Use \"Buscar modelos\" para preencher o nome.":
     "Free and 100% local. In LM Studio (lmstudio.ai), load a model and start the local server (Developer tab). Use \"Find models\" to fill in the name.",
   "Pago por uso (centavos por mês para corrigir textos). Pela API, a OpenAI não usa os textos para treinar. Chave em platform.openai.com.":
@@ -254,7 +254,7 @@ const EN = {
     "If the AI fails (quota, internet or server down), uses Ollama or LM Studio if they're running. Works in Chrome and Windows.",
   "Reserva ligada ✓": "Backup on ✓", "Reserva desligada": "Backup off",
   "📊 Seus erros nesta semana": "📊 Your mistakes this week",
-  "O que a Fixa mais corrigiu no Chrome (só no modo Corrigir). Guarda só contagens, nunca o texto.": "What Fixa corrected most in Chrome (Correct mode only). Only counts are kept, never the text.",
+  "O que a Fixa mais corrigiu no Chrome e no Windows (só no modo Corrigir). Guarda só contagens, nunca o texto.": "What Fixa corrected most in Chrome and Windows (Correct mode only). Only counts are kept, never the text.",
   "Nenhuma correção nesta semana ainda.": "No corrections this week yet.", "Textos corrigidos: ": "Texts corrected: ", " (semana passada: {n})": " (last week: {n})",
   "Acentos": "Accents", "Vírgulas": "Commas", "Crase": "Crasis (à)", "Pontuação": "Punctuation", "Maiúsculas": "Capitalization", "Palavras e concordância": "Words and agreement",
   // ---- erros dos provedores ----

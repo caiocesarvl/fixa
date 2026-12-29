@@ -34,7 +34,7 @@ Em qualquer provedor:
 - **Claude:** platform.claude.com > API keys.
 - **OpenAI:** platform.openai.com > API keys.
 - **Mistral:** console.mistral.ai > API keys.
-- **Local:** não precisa de chave. Instale o [Ollama](https://ollama.com) e baixe um modelo (`ollama pull gemma3:4b`), ou abra o [LM Studio](https://lmstudio.ai), carregue um modelo e ligue o servidor local.
+- **Local:** não precisa de chave. Instale o [Ollama](https://ollama.com) e baixe um modelo (`ollama pull gemma4:e4b`), ou abra o [LM Studio](https://lmstudio.ai), carregue um modelo e ligue o servidor local.
 
 ## Instalar no Windows
 Extraia o zip numa pasta fixa e clique duas vezes em **Instalar-Install.cmd**. Ou, no PowerShell:
@@ -93,7 +93,7 @@ O seu jeito de escrever e as palavras protegidas ficam iguais no Chrome e no Win
 ## Problemas comuns
 - **"Não encontrei o Ollama":** abra o Ollama (ícone perto do relógio).
 - **O Ollama recusa a extensão (erro 403):** feche o Ollama, crie a variável de ambiente `OLLAMA_ORIGINS` com o valor `chrome-extension://*` e abra de novo.
-- **Modelo local muito lento:** escolha um modelo menor, como `gemma3:4b` ou `llama3.2:3b`.
+- **Modelo local muito lento:** escolha um modelo menor, como `gemma4:e2b`.
 - **"Limite atingido":** no Gemini grátis, a cota renova todo dia. Nos pagos, confira o crédito da conta.
 - **Gemini:** se o modelo escolhido estiver ocupado ou sem cota, a Fixa tenta sozinha `gemini-3.5-flash-lite` e `gemini-flash-latest`.
 

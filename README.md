@@ -36,7 +36,7 @@ With any provider:
 - **Claude:** platform.claude.com > API keys.
 - **OpenAI:** platform.openai.com > API keys.
 - **Mistral:** console.mistral.ai > API keys.
-- **Local:** no key needed. Install [Ollama](https://ollama.com) and pull a model (`ollama pull gemma3:4b`), or open [LM Studio](https://lmstudio.ai), load a model and start the local server.
+- **Local:** no key needed. Install [Ollama](https://ollama.com) and pull a model (`ollama pull gemma4:e4b`), or open [LM Studio](https://lmstudio.ai), load a model and start the local server.
 
 ## Install on Windows
 Extract the zip to a permanent folder and double-click **Instalar-Install.cmd**. Or, in PowerShell:
@@ -103,7 +103,7 @@ Your writing style and protected words stay the same in Chrome and Windows (thro
 ## Common problems
 - **"Couldn't find Ollama":** start Ollama (icon near the clock).
 - **Ollama rejects the extension (error 403):** quit Ollama, create the environment variable `OLLAMA_ORIGINS` with the value `chrome-extension://*` and start it again.
-- **Local model too slow:** pick a smaller model, such as `gemma3:4b` or `llama3.2:3b`.
+- **Local model too slow:** pick a smaller model, such as `gemma4:e2b`.
 - **"Limit reached":** on free Gemini, the quota resets daily. On paid providers, check your account credit.
 - **Gemini:** if the chosen model is busy or out of quota, Fixa falls back to `gemini-3.5-flash-lite` and `gemini-flash-latest`.
 

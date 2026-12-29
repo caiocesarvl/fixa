@@ -32,7 +32,7 @@ Quel que soit le fournisseur, les sites de banques, d'administrations, de mots d
 - **Claude :** platform.claude.com > API keys.
 - **OpenAI :** platform.openai.com > API keys.
 - **Mistral :** console.mistral.ai > API keys.
-- **Local :** aucune clé. Installez [Ollama](https://ollama.com) et téléchargez un modèle (`ollama pull gemma3:4b`), ou ouvrez [LM Studio](https://lmstudio.ai), chargez un modèle et démarrez le serveur local.
+- **Local :** aucune clé. Installez [Ollama](https://ollama.com) et téléchargez un modèle (`ollama pull gemma4:e4b`), ou ouvrez [LM Studio](https://lmstudio.ai), chargez un modèle et démarrez le serveur local.
 
 ## Installer sous Windows
 Extrayez le zip dans un dossier permanent et double-cliquez sur **Instalar-Install.cmd**. Ou, dans PowerShell :
@@ -65,7 +65,7 @@ Dans Chrome, la clé reste uniquement dans ce navigateur, sans chiffrement propr
 ## Problèmes courants
 - **Ollama introuvable :** ouvrez-le (icône près de l'horloge).
 - **Ollama refuse l'extension (erreur 403) :** fermez-le, créez la variable d'environnement `OLLAMA_ORIGINS` avec la valeur `chrome-extension://*` et rouvrez-le.
-- **Modèle local trop lent :** prenez-en un plus petit, comme `gemma3:4b`.
+- **Modèle local trop lent :** prenez-en un plus petit, comme `gemma4:e2b`.
 - **Limite atteinte :** avec Gemini gratuit, le quota se renouvelle chaque jour. Avec une offre payante, vérifiez votre crédit.
 
 Pour modifier le code, voir le [README en anglais](README.md#changing-the-code). Questions ou bugs : [issues](https://github.com/caiocesarvl/fixa/issues) ou fixa.snack022@passinbox.com.

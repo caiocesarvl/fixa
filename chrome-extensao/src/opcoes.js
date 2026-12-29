@@ -1,5 +1,5 @@
 import { PADRAO, PROVEDORES, lerConfig, lerProvedor, salvarProvedor, origemDe, hostBloqueado, lerUso, lerWindows, falarComWindows, resumoUso,
-  lerHistorico, salvarCompartilhado, sincronizarComWindows, semanaDe } from "./comum.js";
+  lerHistorico, salvarCompartilhado, sincronizarComWindows, somarSemanas } from "./comum.js";
 import { t, definirIdioma, idiomaDe, idiomaAtual, traduzirPagina, IDIOMAS, idiomasDeTraducao } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
@@ -127,7 +127,7 @@ async function desenharProvedor() {
   if (foco !== $("chave")) $("chave").value = p.chave;
   if (foco !== $("endereco")) $("endereco").value = p.endereco;
   $("endereco").placeholder = PROVEDORES[p.id].endereco || "http://192.168.0.10:8000/v1";
-  $("modelo").placeholder = p.local ? t("ex.: gemma3:4b") : t("nome do modelo");
+  $("modelo").placeholder = p.local ? t("ex.: gemma4:e4b") : t("nome do modelo");
   const lista = $("listaModelos");
   if (!lista.dataset.de || lista.dataset.de !== p.id) { lista.dataset.de = p.id; lista.textContent = ""; for (const m of p.sugestoes) lista.append(new Option(m)); }
   $("blocoChave").hidden = !p.exigeChave && !p.chaveOpcional;
@@ -347,15 +347,14 @@ $("reservaLocal").onchange = async () => {
 // ---------- resumo semanal ----------
 const NOMES_TIPO = { acentos: "Acentos", virgula: "Vírgulas", crase: "Crase", pontuacao: "Pontuação", maiusculas: "Maiúsculas", palavras: "Palavras e concordância" };
 async function desenharSemana() {
-  const { estatisticas: e } = await chrome.storage.local.get("estatisticas");
-  const el = $("semana"); el.textContent = "";
-  const atual = e && e.semana === semanaDe() ? e : null;
-  if (!atual || !atual.total) {
+  const [{ estatisticas: e }, win] = await Promise.all([chrome.storage.local.get("estatisticas"), cfg.guardarHistorico ? falarComWindows("semana") : null]);
+  const atual = somarSemanas(e, win), el = $("semana"); el.textContent = "";
+  if (!atual.total) {
     const v = document.createElement("p"); v.className = "vazio";
     v.textContent = cfg.guardarHistorico ? t("Nenhuma correção nesta semana ainda.") : t("Histórico desligado.");
     return el.append(v);
   }
-  const anterior = atual.anterior?.total;
+  const anterior = atual.anterior;
   const r = document.createElement("p"); r.className = "resumoSemana";
   r.append(t("Textos corrigidos: "), Object.assign(document.createElement("b"), { textContent: atual.total }),
     anterior != null ? t(" (semana passada: {n})", { n: anterior }) : "");
@@ -394,10 +393,11 @@ async function desenharHistorico() {
 }
 $("guardarHistorico").onchange = async () => {
   const liga = $("guardarHistorico").checked;
+  await falarComWindows("semana", { contar: liga });
   await salvar(liga ? { guardarHistorico: true } : { guardarHistorico: false, historico: [], estatisticas: null }, liga ? t("Histórico ligado ✓") : t("Histórico desligado e apagado"));
   desenharHistorico();
 };
-$("apagarHistorico").onclick = async () => { await salvar({ historico: [], estatisticas: null }, t("Histórico apagado")); desenharHistorico(); desenharSemana(); };
+$("apagarHistorico").onclick = async () => { await falarComWindows("semana", { contar: cfg.guardarHistorico }); await salvar({ historico: [], estatisticas: null }, t("Histórico apagado")); desenharHistorico(); desenharSemana(); };
 
 // ---------- procurar IA no computador (Ollama e LM Studio) ----------
 $("detectar").onclick = async () => {

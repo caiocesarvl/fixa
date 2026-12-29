@@ -12,7 +12,7 @@ try { Set-IdiomaInterface (Get-Content (Join-Path $dir 'config.json') -Raw -Enco
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, System.Net.Http
 [System.Windows.Forms.Application]::EnableVisualStyles()
 Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing @"
-using System; using System.Runtime.InteropServices; using System.Text; using System.Windows.Forms;
+using System; using System.Collections.Generic; using System.Runtime.InteropServices; using System.Text; using System.Text.RegularExpressions; using System.Windows.Forms;
 public static class RvW {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
@@ -23,6 +23,41 @@ public static class RvW {
   [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint f);
   // Mostra uma janela por cima de tudo sem tirar o foco do programa onde você está escrevendo.
   public static void MostrarSemFoco(IntPtr h) { ShowWindow(h, 4); SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); }
+}
+// Que tipo de erro mudou entre dois textos (igual a classificarMudancas da extensão). Devolve só contagens.
+public static class RvSemana {
+  static string SemAcento(string s) { return Regex.Replace(s.Normalize(NormalizationForm.FormD), @"\p{M}", "").ToLowerInvariant(); }
+  static bool Pont(string s) { return !Regex.IsMatch(s, @"[\p{L}\p{N}]"); }
+  static string[] Partes(string s) { var m = Regex.Matches(s, @"[\p{L}\p{N}]+|[^\s\p{L}\p{N}]"); var r = new string[m.Count]; for (int i = 0; i < r.Length; i++) r[i] = m[i].Value; return r; }
+  static void Soma(Dictionary<string, int> d, string k) { int n; d.TryGetValue(k, out n); d[k] = n + 1; }
+  static void Fechar(Dictionary<string, int> d, List<string> saiu, List<string> entrou) {
+    int n = Math.Min(saiu.Count, entrou.Count);
+    for (int k = 0; k < n; k++) {
+      string s = saiu[k], e = entrou[k];
+      if (Pont(s) && Pont(e)) Soma(d, s == "," || e == "," ? "virgula" : "pontuacao");
+      else if (s.ToLowerInvariant() == e.ToLowerInvariant()) Soma(d, "maiusculas");
+      else if (SemAcento(s) == SemAcento(e)) Soma(d, Regex.IsMatch(SemAcento(s), "^as?$") && (s + e).ToLowerInvariant().Contains("\u00e0") ? "crase" : "acentos");
+      else Soma(d, "palavras");
+    }
+    for (int k = n; k < saiu.Count; k++) Soma(d, Pont(saiu[k]) ? (saiu[k] == "," ? "virgula" : "pontuacao") : "palavras");
+    for (int k = n; k < entrou.Count; k++) Soma(d, Pont(entrou[k]) ? (entrou[k] == "," ? "virgula" : "pontuacao") : "palavras");
+    saiu.Clear(); entrou.Clear();
+  }
+  public static Dictionary<string, int> Classificar(string a, string b) {
+    var d = new Dictionary<string, int>(); string[] x = Partes(a), y = Partes(b);
+    if ((long)x.Length * y.Length > 250000) return d;
+    var L = new int[x.Length + 1, y.Length + 1];
+    for (int p = x.Length - 1; p >= 0; p--) for (int q = y.Length - 1; q >= 0; q--) L[p, q] = x[p] == y[q] ? L[p + 1, q + 1] + 1 : Math.Max(L[p + 1, q], L[p, q + 1]);
+    int i = 0, j = 0; List<string> saiu = new List<string>(), entrou = new List<string>();
+    while (i < x.Length || j < y.Length) {
+      if (i < x.Length && j < y.Length && x[i] == y[j]) { Fechar(d, saiu, entrou); i++; j++; }
+      else if (j >= y.Length || (i < x.Length && L[i + 1, j] >= L[i, j + 1])) saiu.Add(x[i++]);
+      else entrou.Add(y[j++]);
+    }
+    Fechar(d, saiu, entrou); return d;
+  }
+  // Semana no formato 2026-W52 (segunda a domingo).
+  public static string Semana(DateTime h) { int dia = h.DayOfWeek == DayOfWeek.Sunday ? 7 : (int)h.DayOfWeek; var q = h.Date.AddDays(4 - dia); return q.Year + "-W" + ((q.DayOfYear - 1) / 7 + 1).ToString("00"); }
 }
 // Janela invisível que recebe os atalhos globais do Windows (RegisterHotKey).
 public class RvAtalhos : Form {
@@ -189,7 +224,7 @@ function Show-Menu {
 # Os textos vão direto deste computador para o provedor escolhido em "Fixa - configurar".
 $PROVEDORES = [ordered]@{
   gemini    = @{ nome = 'Gemini (Google)';               tipo = 'gemini';    exigeChave = $true;  endereco = 'https://generativelanguage.googleapis.com'; modelo = 'gemini-flash-lite-latest' }
-  ollama    = @{ nome = 'Ollama (no seu computador)';    tipo = 'openai';    exigeChave = $false; endereco = 'http://localhost:11434/v1'; modelo = 'gemma3:4b'; local = $true }
+  ollama    = @{ nome = 'Ollama (no seu computador)';    tipo = 'openai';    exigeChave = $false; endereco = 'http://localhost:11434/v1'; modelo = 'gemma4:e4b'; local = $true }
   lmstudio  = @{ nome = 'LM Studio (no seu computador)'; tipo = 'openai';    exigeChave = $false; endereco = 'http://localhost:1234/v1';  modelo = '';          local = $true }
   openai    = @{ nome = 'OpenAI';                        tipo = 'openai';    exigeChave = $true;  endereco = 'https://api.openai.com/v1'; modelo = 'gpt-5-mini' }
   mistral   = @{ nome = 'Mistral (Europa)';              tipo = 'openai';    exigeChave = $true;  endereco = 'https://api.mistral.ai/v1'; modelo = 'mistral-small-latest' }
@@ -204,7 +239,8 @@ function Get-Provedor($cfg) {
   $salvo = if ($cfg.provedores) { $cfg.provedores.$id } else { $null }
   if ($salvo.modelo) { $p.modelo = "$($salvo.modelo)" } elseif ($id -eq 'gemini' -and $cfg.modelo) { $p.modelo = "$($cfg.modelo)" }
   if ($salvo.endereco) { $p.endereco = "$($salvo.endereco)" }
-  $p.endereco = $p.endereco.TrimEnd('/')
+  # "localhost" demora uns 2 s no Windows (tenta IPv6 antes) e fazia a reserva local desistir; 127.0.0.1 é o mesmo lugar.
+  $p.endereco = $p.endereco.TrimEnd('/') -replace '^(https?://)localhost(?=[:/]|$)', '${1}127.0.0.1'
   $p
 }
 
@@ -276,7 +312,12 @@ function Invoke-IA([string]$texto, [string]$modo, $cfg) {
   if ($protegidas.Count) { $pedido += "`n`nNever change, correct or translate these names and terms (keep them exactly as they are): $($protegidas -join ', ')" }
   $pedido += "`n`n<texto>`n$texto`n</texto>"
 
+  # Modelos locais são pequenos: precisam de um pedido mais claro para não traduzir quando era só para corrigir.
+  $pedidoLocal = $pedido.Replace("If the text is too short to tell its language, assume $meu.", "Do not translate: answer in the same language as the text. If the text is in $meu, answer in $meu.")
+  if ($modo -eq 'traduzir') { $pedidoLocal = $pedido.Replace($instrucoes.traduzir.Replace('{meu}', $meu).Replace('{para}', $para), "Translate the text. There are only two cases: text written in $meu becomes $para; text written in any language other than $meu becomes $meu. Keep the tone, formatting and line breaks.") }
+
   $p = Get-Provedor $cfg
+  if ($p.local) { $pedido = $pedidoLocal }
   $chave = Read-Chave $p.id
   $script:avisoReserva = ''
   try {
@@ -293,7 +334,7 @@ function Invoke-IA([string]$texto, [string]$modo, $cfg) {
     $erro = $_.Exception.Message
     $r = if (-not $p.local) { Get-ReservaLocal $cfg } else { $null }
     if (-not $r) { throw }
-    $saida = Invoke-CompativelOpenAI $r '' $system $pedido
+    $saida = Invoke-CompativelOpenAI $r '' $system $pedidoLocal
     $script:avisoReserva = T 'Corrigido com {0} (reserva). Motivo: {1}' $r.nome $erro
   } finally { $chave = $null }
   $saida = ($saida -replace '(?s)<think>.*?</think>', '').Trim()
@@ -336,6 +377,8 @@ function Invoke-Gemini($p, [string]$chave, [string]$system, [string]$pedido) {
 function Invoke-CompativelOpenAI($p, [string]$chave, [string]$system, [string]$pedido) {
   $cab = @{}; if ($chave) { $cab.Authorization = "Bearer $chave" }
   $corpo = [ordered]@{ model = $p.modelo; messages = @(@{ role = 'system'; content = $system }, @{ role = 'user'; content = $pedido }) }
+  # Sem "pensar" antes de responder: num modelo local, corrigir cai de uns 15 s para 1 ou 2 s.
+  if ($p.id -eq 'ollama') { $corpo.reasoning_effort = 'none' }
   $segundos = if ($p.local) { 90 } else { 30 }   # modelo local pode levar um tempo para carregar
   $ultimo = ''
   for ($tentativa = 0; $tentativa -lt 2; $tentativa++) {
@@ -348,6 +391,8 @@ function Invoke-CompativelOpenAI($p, [string]$chave, [string]$system, [string]$p
       if ($esc.finish_reason -eq 'content_filter') { throw (T 'O {0} não revisou esse texto (bloqueado).' $p.nome) }
       return "$($esc.message.content)"
     }
+    # Modelo que não aceita desligar o pensamento: tenta de novo do jeito normal.
+    if ($codigo -eq 400 -and $corpo.Contains('reasoning_effort')) { $corpo.Remove('reasoning_effort'); $tentativa--; continue }
     $det = "$($dados.error.message)"; if (-not $det) { $det = "$($dados.error)$($dados.message)" }
     if ($codigo -eq 'demora') { if ($p.local) { throw (T 'O {0} demorou demais. O modelo pode ser pesado para este computador: tente um menor.' $p.nome) } else { throw (T 'O {0} está demorando demais agora.' $p.nome) } }
     if ($codigo -eq 401) { throw (T 'Chave do {0} inválida. Salve de novo em Fixa - configurar.' $p.nome) }
@@ -399,6 +444,21 @@ function Add-Uso {
   } catch { Write-Log "Contador: $($_.Exception.Message)" }
 }
 
+# Resumo da semana: só contagens por tipo de erro, nunca o texto. A extensão do Chrome soma com as dela.
+function Add-Semana([string]$antes, [string]$depois) {
+  try {
+    $arq = Join-Path $dir 'estatisticas.json'
+    $e = if (Test-Path $arq) { Get-Content $arq -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
+    if ($e.desligado) { return }   # histórico desligado nas opções do Chrome
+    $semana = [RvSemana]::Semana((Get-Date)); $tipos = [ordered]@{}; $total = 0
+    $anterior = if ($e -and $e.semana -ne $semana) { [int]$e.total } else { $e.anterior }
+    if ($e -and $e.semana -eq $semana) { $total = [int]$e.total; foreach ($p in $e.tipos.PSObject.Properties) { $tipos[$p.Name] = [int]$p.Value } }
+    $novos = [RvSemana]::Classificar($antes, $depois)
+    foreach ($k in $novos.Keys) { $tipos[$k] = [int]$tipos[$k] + $novos[$k] }
+    [IO.File]::WriteAllText($arq, (@{ semana = $semana; total = $total + 1; tipos = $tipos; anterior = $anterior } | ConvertTo-Json -Compress), (New-Object System.Text.UTF8Encoding($false)))
+  } catch { Write-Log "Semana: $($_.Exception.Message)" }
+}
+
 # ---------- uma revisão (atalho apertado) ----------
 function Invoke-Revisao([string]$modo) {
   $cfg = Get-Content (Join-Path $dir 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -433,6 +493,7 @@ function Invoke-Revisao([string]$modo) {
 
   if ([string]::IsNullOrWhiteSpace($novo)) { Restore-Clipboard $sel.ClipboardAntes; Show-Aviso (T 'A IA devolveu um texto vazio. Nada foi alterado.') 'Warning'; return }
   if ($novo.TrimEnd() -eq $texto.TrimEnd()) { Restore-Clipboard $sel.ClipboardAntes; Show-Aviso (T 'Nenhum erro encontrado.'); return }
+  if ($modo -eq 'corrigir') { Add-Semana $texto $novo }
 
   [System.Windows.Forms.Clipboard]::SetText($novo)
   [void][RvW]::SetForegroundWindow($janela.Handle)
@@ -491,6 +552,7 @@ function Invoke-RevisaoCopiado {
     try { $novo = Invoke-IA $texto 'corrigir' $cfg } finally { $etiqueta.Close(); $etiqueta.Dispose() }
     Add-Uso
     if ([string]::IsNullOrWhiteSpace($novo) -or $novo.TrimEnd() -eq $texto.TrimEnd()) { Show-Aviso $(if ($script:avisoReserva) { $script:avisoReserva } else { T 'Nenhum erro encontrado.' }); return }
+    Add-Semana $texto $novo
     [System.Windows.Forms.Clipboard]::SetText($novo)
     Show-Aviso $(if ($script:avisoReserva) { $script:avisoReserva } else { T 'Texto copiado corrigido ✓ Cole onde quiser (Ctrl+V).' })
   } catch { Write-Log $_.Exception.Message; Show-Aviso (T 'Erro: {0}' $_.Exception.Message) 'Error' }

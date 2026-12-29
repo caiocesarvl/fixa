@@ -4,6 +4,7 @@
 #   "configurar"   -> abrir a janela "Fixa - configurar";
 #   "config"       -> o seu jeito de escrever, as palavras protegidas e os idiomas do Windows;
 #   "salvarConfig" -> gravar esses no config.json, para ficarem iguais no Chrome e no Windows;
+#   "semana"       -> quantos erros de cada tipo o Windows corrigiu na semana (só contagens); pode apagar ou desligar;
 #   "mouse"        -> quais programas de mouse estão instalados (Logi Options+, G HUB, Redragon);
 #   "abrirMouse"   -> abrir um deles (só esses três, pelo atalho do menu Iniciar).
 # Nunca lê nem envia textos revisados, chaves ou outros arquivos.
@@ -48,6 +49,11 @@ if ($pedido.pedir -eq 'mouse') {
   $m = Get-ProgramasMouse
   $id = "$($pedido.programa)"
   if ($id -in 'logi', 'ghub', 'redragon' -and $m[$id]) { Start-Process $m[$id]; $resposta = @{ ok = $true } } else { $resposta = @{ ok = $false } }
+} elseif ($pedido.pedir -eq 'semana') {
+  $arqSemana = Join-Path $pasta 'estatisticas.json'
+  if ($pedido.contar -is [bool]) { [IO.File]::WriteAllText($arqSemana, $(if ($pedido.contar) { '{}' } else { '{"desligado":true}' }), (New-Object Text.UTF8Encoding $false)) }
+  $resposta = @{ total = 0 }
+  try { if (Test-Path $arqSemana) { $e = Get-Content $arqSemana -Raw -Encoding UTF8 | ConvertFrom-Json; if ($e.semana) { $resposta = @{ semana = "$($e.semana)"; total = [int]$e.total; tipos = $e.tipos; anterior = $e.anterior } } } } catch {}
 } elseif ($pedido.pedir -eq 'configurar') {
   Start-Process "$env:WINDIR\System32\wscript.exe" -ArgumentList "`"$pasta\Configurar atalhos.vbs`""
   $resposta = @{ ok = $true }

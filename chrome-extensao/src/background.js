@@ -12,7 +12,7 @@ async function prepararIdioma() { const cfg = await lerConfig(); definirIdioma(i
 // no tom do site, com o seu estilo e sem mexer nas palavras protegidas. Guarda no histórico local.
 // Se a IA falhar, tenta a reserva local (Ollama ou LM Studio abertos). Devolve { novo, reserva }.
 // reserva: texto curto dizendo que a reserva foi usada e por quê ("" quando não foi).
-async function revisar(texto, modo, url = "", { semReserva = false } = {}) {
+async function revisar(texto, modo, url = "", { semReserva = false } = {}) { // semReserva: é o "Testar conexão", que também não conta como erro seu
   const cfg = await prepararIdioma();
   const site = hostDe(url);
   const op = { estilo: cfg.estilo, protegidas: cfg.palavrasProtegidas, tom: tomDoSite(site, cfg.tomPorSite),
@@ -27,7 +27,7 @@ async function revisar(texto, modo, url = "", { semReserva = false } = {}) {
     reserva = t("Corrigido com {n} (reserva). Motivo: {m}", { n: r.nome, m: e.message });
   }
   if (url && novo && novo !== texto.trim()) await guardarNoHistorico({ site, modo, original: texto, novo });
-  if (modo === "corrigir" && novo && novo !== texto.trim()) await registrarEstatistica(texto, novo);
+  if (!semReserva && modo === "corrigir" && novo && novo !== texto.trim()) await registrarEstatistica(texto, novo);
   return { novo, reserva };
 }
 // Ollama ou LM Studio abertos neste computador, com algum modelo (só se a extensão já pode acessar localhost).

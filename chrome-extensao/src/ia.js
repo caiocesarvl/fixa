@@ -11,6 +11,8 @@ const INSTRUCOES = {
   simples: "Rewrite it with simple words and short sentences, easy to understand, fixing any errors.",
   traduzir: "Translate the text. If it is in {meu}, translate it into {para}; if it is in any other language, translate it into {meu}. Keep the tone, formatting and line breaks.",
 };
+// Mesma tradução, num pedido mais claro para os modelos locais, que são pequenos.
+const TRADUZIR_LOCAL = "Translate the text. There are only two cases: text written in {meu} becomes {para}; text written in any language other than {meu} becomes {meu}. Keep the tone, formatting and line breaks.";
 const TONS = {
   formal: "On this site the text should sound formal and professional: adjust words and expressions that are too casual, without rewriting the rest.",
   informal: "On this site the text should sound casual and friendly, like a conversation: don't make it stiff or too formal.",
@@ -19,16 +21,19 @@ const SISTEMA = "You are a text editor. The user's text comes between the <texto
 
 // Monta o pedido: tarefa + tom do site + seu estilo + palavras protegidas + o texto.
 // meu/para: códigos de idioma (ex.: "pt-BR", "en"); vazios = os padrões do sistema.
-export function montarPedido(texto, modo, { estilo = "", protegidas = [], tom = "", meuIdioma = "", traduzirPara = "" } = {}) {
+export function montarPedido(texto, modo, { estilo = "", protegidas = [], tom = "", meuIdioma = "", traduzirPara = "", local = false } = {}) {
   const { meu, para } = idiomasDeTraducao({ meuIdioma, traduzirPara });
-  let p = (INSTRUCOES[modo] || INSTRUCOES.corrigir).replace(/\{meu\}/g, nomeIngles(meu)).replace(/\{para\}/g, nomeIngles(para));
-  if (modo !== "traduzir") p += ` If the text is too short to tell its language, assume ${nomeIngles(meu)}.`;
+  let p = (local && modo === "traduzir" ? TRADUZIR_LOCAL : INSTRUCOES[modo] || INSTRUCOES.corrigir).replace(/\{meu\}/g, nomeIngles(meu)).replace(/\{para\}/g, nomeIngles(para));
+  // Modelos locais são pequenos: com "assume o meu idioma" eles acabam traduzindo o texto em vez de corrigir.
+  if (modo !== "traduzir") p += local ? ` Do not translate: answer in the same language as the text. If the text is in ${nomeIngles(meu)}, answer in ${nomeIngles(meu)}.` : ` If the text is too short to tell its language, assume ${nomeIngles(meu)}.`;
   if (tom && TONS[tom] && modo !== "formal" && modo !== "traduzir") p += `\n\n${TONS[tom]}`;
   if (estilo.trim()) p += `\n\nThe user's writing preferences (follow them whenever they don't conflict with the task): ${estilo.trim()}`;
   const prot = protegidas.map((x) => String(x).trim()).filter(Boolean);
   if (prot.length) p += `\n\nNever change, correct or translate these names and terms (keep them exactly as they are): ${prot.join(", ")}`;
   return `${p}\n\n<texto>\n${texto}\n</texto>`;
-}const GEMINI_RESERVA = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"];
+}
+
+const GEMINI_RESERVA = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest"];
 
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 // Alguns modelos locais "pensam em voz alta" entre <think>...</think>: isso não é texto final.
@@ -43,7 +48,7 @@ export async function revisar(texto, modo, opcoes = {}) {
   if (!p.endereco) throw new Error(t("Informe o endereço do servidor nas opções da extensão."));
   if (!p.modelo) throw new Error(t("Escolha o modelo do {n} nas opções (use \"Buscar modelos\").", { n: p.nome }));
   await exigirPermissao(p);
-  const pedido = montarPedido(texto, modo, opcoes);
+  const pedido = montarPedido(texto, modo, { ...opcoes, local: p.local });
   if (p.tipo === "gemini") return gemini(p, pedido);
   if (p.tipo === "anthropic") return claude(p, pedido);
   return compativelOpenAI(p, pedido);
@@ -69,7 +74,9 @@ async function gemini(p, pedido) {
       const { status, dados } = await enviar(`${p.endereco}/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,
         { "x-goog-api-key": p.chave }, corpo, 15000, "Gemini");
       if (status === 200) { r = dados; break busca; }
-      const det = dados?.error?.message || "";
+      // Modelo que não aceita desligar o pensamento: tenta de novo do jeito normal.
+    if (status === 400 && corpo.reasoning_effort) { delete corpo.reasoning_effort; tentativa--; continue; }
+    const det = dados?.error?.message || "";
       if (/API key not valid|API_KEY_INVALID/i.test(det) || status === 401 || status === 403) throw new Error(t("Chave do {n} inválida. Confira nas opções.", { n: "Gemini" }));
       if (status === "demora") { ultimo = t("O {n} está demorando demais agora. Tente de novo em alguns minutos.", { n: "Gemini" }); continue busca; }
       if (status === 404) { ultimo = t("Modelo \"{m}\" não encontrado.", { m: modelo }); continue busca; }
@@ -91,6 +98,8 @@ async function gemini(p, pedido) {
 async function compativelOpenAI(p, pedido) {
   const cab = p.chave ? { Authorization: `Bearer ${p.chave}` } : {};
   const corpo = { model: p.modelo, messages: [{ role: "system", content: SISTEMA }, { role: "user", content: pedido }] };
+  // Sem "pensar" antes de responder: num modelo local, corrigir cai de uns 15 s para 1 ou 2 s.
+  if (p.id === "ollama") corpo.reasoning_effort = "none";
   const limite = p.local ? 90000 : 30000; // modelo local pode levar um tempo para carregar na primeira vez
   let ultimo = "";
   for (let tentativa = 0; tentativa < 2; tentativa++) {
@@ -103,6 +112,8 @@ async function compativelOpenAI(p, pedido) {
       const c = esc.message?.content;
       return limparPensamento(Array.isArray(c) ? c.map((x) => x.text || "").join("") : c || "");
     }
+    // Modelo que não aceita desligar o pensamento: tenta de novo do jeito normal.
+    if (status === 400 && corpo.reasoning_effort) { delete corpo.reasoning_effort; tentativa--; continue; }
     const det = dados?.error?.message || (typeof dados?.error === "string" ? dados.error : "") || dados?.message || "";
     if (status === "demora") throw new Error(t(p.local ? "O {n} demorou demais. O modelo pode ser pesado para este computador: tente um menor." : "O {n} está demorando demais agora.", { n: p.nome }));
     if (status === 401) throw new Error(t("Chave do {n} inválida. Confira nas opções.", { n: p.nome }));

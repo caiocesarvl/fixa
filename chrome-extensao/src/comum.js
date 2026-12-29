@@ -138,9 +138,9 @@ export const PROVEDORES = {
   },
   ollama: {
     nome: "Ollama (no seu computador)", tipo: "openai", local: true, exigeChave: false,
-    endereco: "http://localhost:11434/v1", modelo: "gemma3:4b",
-    sugestoes: ["gemma3:4b", "gemma3:12b", "qwen3:8b", "llama3.2:3b"],
-    ajuda: "Grátis e 100% local: o texto não sai do computador. Instale o Ollama (ollama.com) e baixe um modelo, ex.: ollama pull gemma3:4b",
+    endereco: "http://localhost:11434/v1", modelo: "gemma4:e4b",
+    sugestoes: ["gemma4:e4b", "gemma4:e2b"],
+    ajuda: "Grátis e 100% local: o texto não sai do computador. Instale o Ollama (ollama.com) e baixe um modelo, ex.: ollama pull gemma4:e4b",
   },
   lmstudio: {
     nome: "LM Studio (no seu computador)", tipo: "openai", local: true, exigeChave: false,
@@ -264,6 +264,20 @@ export async function registrarEstatistica(original, novo) {
   e.total++;
   for (const [k, n] of Object.entries(classificarMudancas(original, novo))) e.tipos[k] = (e.tipos[k] || 0) + n;
   await chrome.storage.local.set({ estatisticas: e });
+}
+
+// Soma a semana do Chrome com a do Windows (pela ponte). Devolve { total, tipos, anterior } desta semana.
+export function somarSemanas(chromeE, winE, semana = semanaDe()) {
+  const r = { total: 0, tipos: {}, anterior: null };
+  for (const e of [chromeE, winE]) {
+    if (!e?.semana) continue;
+    const atual = e.semana === semana, antes = atual ? e.anterior?.total ?? e.anterior : e.total;
+    if (typeof antes === "number") r.anterior = (r.anterior || 0) + antes;
+    if (!atual) continue;
+    r.total += e.total || 0;
+    for (const [k, n] of Object.entries(e.tipos || {})) r.tipos[k] = (r.tipos[k] || 0) + n;
+  }
+  return r;
 }
 
 // ---------- estilo, palavras protegidas e idiomas iguais no Chrome e no Windows ----------
