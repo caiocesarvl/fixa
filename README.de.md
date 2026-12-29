@@ -35,7 +35,7 @@ Bei jedem Anbieter sind die Seiten von Banken, Behörden, Passwortmanagern und G
 - **Lokal:** kein Schlüssel nötig. Installiere [Ollama](https://ollama.com) und lade ein Modell (`ollama pull gemma3:4b`), oder öffne [LM Studio](https://lmstudio.ai), lade ein Modell und starte den lokalen Server.
 
 ## In Windows installieren
-Entpacke die Zip-Datei in einen festen Ordner, öffne dort PowerShell und führe aus:
+Entpacke die Zip-Datei in einen festen Ordner und doppelklicke auf **Instalar-Install.cmd**. Oder in PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1

@@ -37,7 +37,7 @@ Em qualquer provedor:
 - **Local:** não precisa de chave. Instale o [Ollama](https://ollama.com) e baixe um modelo (`ollama pull gemma3:4b`), ou abra o [LM Studio](https://lmstudio.ai), carregue um modelo e ligue o servidor local.
 
 ## Instalar no Windows
-Abra o PowerShell nesta pasta e rode:
+Extraia o zip numa pasta fixa e clique duas vezes em **Instalar-Install.cmd**. Ou, no PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1

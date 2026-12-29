@@ -35,7 +35,7 @@ Con cualquier proveedor, los sitios de bancos, gobierno, contraseñas y salud de
 - **Local:** no hace falta clave. Instala [Ollama](https://ollama.com) y descarga un modelo (`ollama pull gemma3:4b`), o abre [LM Studio](https://lmstudio.ai), carga un modelo y activa el servidor local.
 
 ## Instalar en Windows
-Extrae el zip en una carpeta fija, abre PowerShell en ella y ejecuta:
+Extrae el zip en una carpeta fija y haz doble clic en **Instalar-Install.cmd**. O, en PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1

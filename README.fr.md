@@ -35,7 +35,7 @@ Quel que soit le fournisseur, les sites de banques, d'administrations, de mots d
 - **Local :** aucune clé. Installez [Ollama](https://ollama.com) et téléchargez un modèle (`ollama pull gemma3:4b`), ou ouvrez [LM Studio](https://lmstudio.ai), chargez un modèle et démarrez le serveur local.
 
 ## Installer sous Windows
-Extrayez le zip dans un dossier permanent, ouvrez-y PowerShell et lancez :
+Extrayez le zip dans un dossier permanent et double-cliquez sur **Instalar-Install.cmd**. Ou, dans PowerShell :
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1

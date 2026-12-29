@@ -76,8 +76,9 @@ if (-not $temChave) {
 }
 Write-Host "`n$(T 'Pronto! Selecione um texto em qualquer programa e aperte Ctrl + Alt + K (ou Ctrl + Alt + J para o menu).')"
 $dist = Join-Path $dir 'chrome-extensao\dist'
+try { Set-Clipboard -Value $dist } catch {}
 Write-Host "`n$(T 'Para o Chrome:')"
 Write-Host (T '  1. Abra chrome://extensions e ligue o "Modo do desenvolvedor".')
-Write-Host (T '  2. Clique em "Carregar sem compactação" e escolha a pasta: {0}' $dist)
+Write-Host (T '  2. Clique em "Carregar sem compactação" e cole o caminho da pasta (já copiado, Ctrl+V): {0}' $dist)
 Write-Host (T '  3. Clique na arara, abra as opções, escolha a IA, cole a chave e clique em Testar conexão.')
 if (-not (Test-Path $dist)) { Write-Host (T '  (A pasta dist ainda não existe: rode "npm install" e "npm run build" dentro de chrome-extensao.)') -ForegroundColor Yellow }
