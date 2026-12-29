@@ -43,12 +43,20 @@
   .passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:700}
   code{background:var(--borda);padding:1px 6px;border-radius:6px;font-size:.92em}
   .provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .provs span{border:1px solid var(--borda);background:var(--cartao);border-radius:999px;padding:4px 12px;font-size:14px}
-  .tabela{overflow-x:auto;border:1px solid var(--borda);border-radius:14px;background:var(--cartao)}
-  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+  .motivos{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+  .motivos>div{border-left:4px solid var(--azul);padding-left:16px}
+  .motivos>div:nth-child(1){border-color:var(--vermelho)} .motivos>div:nth-child(2){border-color:var(--amarelo)} .motivos>div:nth-child(4){border-color:var(--verde)}
+  .motivos h3{margin:0 0 4px;font-size:18px} .motivos p{margin:0;color:var(--suave)}
+  .talvez{margin:28px 0 0;color:var(--suave)} .talvez b{color:var(--texto)}
+  @media (max-width:760px){.motivos{grid-template-columns:1fr}}
+  .tabela{width:min(1320px,calc(100vw - 56px));margin-left:50%;transform:translateX(-50%);overflow-x:auto;border:1px solid var(--borda);border-radius:14px;background:var(--cartao)}
+  table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:960px;font-size:14px}
   th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--borda)}
   tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
   thead th{font-size:14px;background:var(--fundo)} tbody th{font-weight:600;width:150px}
   .nos{background:#2463d612} thead .nos{color:var(--azul)}
+  thead th{vertical-align:bottom} thead th:first-child{width:150px}
+  @media (prefers-color-scheme:dark){thead .nos{color:#7aa7ff}}
   #comparar .nota{font-size:14px;margin-top:16px}
   details{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:10px} summary{cursor:pointer;font-weight:600}
   details p{margin:8px 0 0;color:var(--suave)}
@@ -92,6 +100,19 @@
 </header>
 
 <main>
+  <section id="porque">
+    <h2 data-pt>Por que instalar</h2><h2 data-en>Why install it</h2>
+    <p class="sub" data-pt>Para parar de copiar o texto, colar num chat de IA, pedir a correção e colar de volta.</p>
+    <p class="sub" data-en>So you can stop copying text into an AI chat, asking for a fix and pasting it back.</p>
+    <div class="motivos">
+      <div><h3 data-pt>Corrige onde você está</h3><h3 data-en>Fixes text where you are</h3><p data-pt>Selecione, aperte o atalho e o texto é trocado ali mesmo. Mudou de ideia? É só desfazer.</p><p data-en>Select, press the shortcut and the text is replaced right there. Changed your mind? Just undo.</p></div>
+      <div><h3 data-pt>Não tem mensalidade</h3><h3 data-en>No subscription</h3><p data-pt>Com a faixa grátis do Gemini ou uma IA no seu computador, você não paga nada.</p><p data-en>With Gemini's free tier or an AI on your computer, you pay nothing.</p></div>
+      <div><h3 data-pt>Você sabe para onde o texto vai</h3><h3 data-en>You know where your text goes</h3><p data-pt>Só para a IA que você escolheu. E o código é aberto: qualquer um pode conferir.</p><p data-en>Only to the AI you chose. And the code is open: anyone can check.</p></div>
+      <div><h3 data-pt>Continua parecendo você</h3><h3 data-en>It still sounds like you</h3><p data-pt>Segue o seu jeito de escrever e não mexe nos nomes e siglas que você proteger.</p><p data-en>It follows your writing style and leaves alone the names and acronyms you protect.</p></div>
+    </div>
+    <p class="talvez" data-pt><b>Talvez não seja para você</b> se usa Mac, quer corrigir no celular, prefere instalar com um clique ou quer aprender com a explicação de cada erro. <a href="#comparar">Veja a comparação</a>.</p>
+    <p class="talvez" data-en><b>It may not be for you</b> if you use a Mac, want corrections on your phone, prefer a one-click install or want each mistake explained. <a href="#comparar">See the comparison</a>.</p>
+  </section>
   <section>
     <h2 data-pt>Tudo o que um corretor precisa, e nada que você não pediu</h2>
     <h2 data-en>Everything a corrector needs, nothing you didn't ask for</h2>
